@@ -1,0 +1,299 @@
+<main class="deck" id="deck" dir="ltr" tabindex="-1">
+
+<!-- 1. Title -->
+<section class="slide dark s-title" id="s1" data-n="1">
+ <div class="stage">
+  <canvas id="cv-title" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div class="tx">
+   <p class="kicker" data-t="s1.kicker"></p>
+   <h1 class="display" data-t="s1.title"></h1>
+   <p class="lead" data-t="s1.sub"></p>
+  </div>
+  <p class="hint" data-t="s1.hint"></p>
+ </div>
+</section>
+
+<!-- 2. A swarm in one minute -->
+<section class="slide" id="s2" data-n="2">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s2.kicker"></p></div>
+  <h2 class="title" data-t="s2.title"></h2>
+  <div class="cols">
+   <div class="story">
+    <div class="props">
+     <div class="prop"><span class="n">1</span><div><h3 data-t="s2.p1.h"></h3></div></div>
+     <div class="prop"><span class="n">2</span><div><h3 data-t="s2.p2.h"></h3></div></div>
+     <div class="prop"><span class="n">3</span><div><h3 data-t="s2.p3.h"></h3></div></div>
+    </div>
+    <p class="say" data-t="s2.result"></p>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s2.demo.h"></h3><button class="btn" id="f-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-flock" width="856" height="400" role="img" data-t-label="s2.alt"></canvas><span class="il" data-t="ui.illus"></span></div>
+    <div class="row">
+     <button class="tog" id="f-coh" type="button" aria-pressed="true"><span data-t="s2.r1"></span></button>
+     <button class="tog" id="f-sep" type="button" aria-pressed="true"><span data-t="s2.r2"></span></button>
+     <button class="tog" id="f-ali" type="button" aria-pressed="true"><span data-t="s2.r3"></span></button>
+    </div>
+    <div class="lg"><span class="meters"><span><span data-t="s2.meter"></span><b id="f-order">0%</b></span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s2.eng"></span></p></div>
+ </div>
+</section>
+
+<!-- 3. From ants to AI agents -->
+<section class="slide" id="s3" data-n="3" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s3.kicker"></p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a"></span></span></div></div>
+  <h2 class="title" data-t="s3.title"></h2>
+  <div class="cols">
+   <div class="story">
+    <ol class="steps">
+     <li class="step" data-step="1"><h3 data-t="s3.st1.h"></h3></li>
+     <li class="step" data-step="2"><h3 data-t="s3.st3.h"></h3></li>
+     <li class="step" data-step="3"><h3 data-t="s3.st2.h"></h3></li>
+     <li class="step" data-step="4"><h3 data-t="s3.st4.h"></h3></li>
+    </ol>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s3.demo.h"></h3><button class="btn" id="v-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-view" width="856" height="400" role="img" data-t-label="s3.alt"></canvas><span class="il" data-t="ui.illus"></span></div>
+    <div class="loop"><span class="p p1" data-t="s3.sense"></span><span class="ar" aria-hidden="true"></span><span class="p p2" data-t="s3.decide"></span><span class="ar" aria-hidden="true"></span><span class="p p3" data-t="s3.act"></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s3.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s3.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 4. Inside the ant study: the paper's Figure 1 (toolchain loop). No list of points: the speaker explains each box. -->
+<section class="slide" id="s4" data-n="4" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s4.kicker"></p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a"></span></span></div></div>
+  <h2 class="title" data-t="s4.title"></h2>
+  <div class="tcw">
+    <!-- The paper's Figure 1, without the numbered notes inside the boxes. A frame marks the part of the figure that the current click step explains. -->
+    <div class="fig" dir="ltr">
+     <img src="fig1_toolchain_plain.png" width="1225" height="697" role="img" data-t-label="s4.fig">
+     <span class="mk" data-step="1" style="left:6.6%;top:18.9%;width:34.8%;height:19.7%"></span>
+     <span class="mk" data-step="2" style="left:41.6%;top:4.9%;width:17.3%;height:94.4%"></span>
+     <span class="mk" data-step="2" style="left:60.1%;top:34.9%;width:36.5%;height:19.7%"></span>
+     <span class="mk" data-step="3" style="left:6.6%;top:47.6%;width:34.8%;height:47.5%"></span>
+     <span class="mk" data-step="4" style="left:1.3%;top:4.9%;width:41.4%;height:94.4%"></span>
+    </div>
+    <div class="io">
+     <div class="code" data-step="1"><h4 data-t="s4.in"></h4><pre dir="ltr">Highest Pheromone Concentration: None
+Nest Presence: True
+Stronger Nest Scent: Front
+Food Concentration at your location: 0
+Carrying Food Status: False</pre></div>
+     <div class="code" data-step="3"><h4 data-t="s4.out"></h4><pre dir="ltr">{"move-forward": True,
+ "rotate": "none",
+ "pick-up-food": False,
+ "drop-pheromone": False,
+ "drop-food": False}</pre></div>
+    </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s4.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s4.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 5. What the ant study found: food collected by rule ants and GPT-4o ants (numbers from the paper) -->
+<section class="slide" id="s5" data-n="5" data-steps="2">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s5.kicker"></p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a"></span></span></div></div>
+  <h2 class="title" data-t="s5.title"></h2>
+  <div class="cols res">
+   <div class="chart">
+    <h3 data-t="s5.ch.h"></h3>
+    <div class="plot">
+     <span class="tick" style="--y:0">0</span><span class="tick" style="--y:50">50</span><span class="tick" style="--y:100">100</span>
+     <div class="rbars">
+      <div class="rb r1" data-step="1" data-v="85" data-sd="20" style="--v:85;--sd:20"><span class="col"><i class="wh"></i><b class="val">≈85</b></span><span class="nm" data-t="s5.b1"></span></div>
+      <div class="rb r2" data-step="2" data-v="85" data-sd="7" style="--v:85;--sd:7"><span class="col"><i class="wh"></i><b class="val">≈85</b></span><span class="nm" data-t="s5.b2"></span></div>
+     </div>
+    </div>
+    <p class="cap" data-t="s5.ch.note"></p>
+   </div>
+   <div class="story">
+    <div class="blk"><h3 data-t="s5.f1.h"></h3><p data-t="s5.f1.t"></p></div>
+    <div class="blk hl"><h3 data-t="s5.f2.h"></h3><p data-t="s5.f2.t"></p></div>
+    <p class="ask" data-t="s5.q"></p>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s5.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s5.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 6. Problem 1: road crashes -->
+<section class="slide" id="s6" data-n="6">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s6.kicker"></p><div class="badges"><span class="badge" data-lv="4"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.4"></span></span></div></div>
+  <h2 class="title" data-t="s6.title"></h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem"></h3><p data-t="s6.a.t"></p></div>
+    <div class="blk"><h3 data-t="h.agents"></h3><p data-t="s6.b.t"></p></div>
+    <div class="blk hl"><h3 data-t="h.result"></h3><p data-t="s6.c.t"></p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s6.demo.h"></h3><button class="btn" id="r-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-road" width="856" height="400" role="img" data-t-label="s6.alt"></canvas><span class="il" data-t="ui.illus"></span></div>
+    <div class="row">
+     <button class="tog" id="r-agents" type="button" aria-pressed="false"><span data-t="s6.tog"></span></button>
+     <span class="meters"><span><span data-t="s6.m1"></span><b id="r-hard">0</b></span><span><span data-t="s6.m2"></span><b id="r-speed">0</b></span><span><span data-t="s6.m3"></span><b id="r-crash">0</b></span></span>
+    </div>
+    <div class="lg"><span><i class="sq" style="background:#edb8ff"></i><span data-t="s6.lg2"></span></span><span><i style="background:#ff6b9d"></i><span data-t="s6.lg3"></span></span><span><i class="sq" style="background:rgba(255,107,157,.45)"></i><span data-t="s6.lg1"></span></span><span><i class="sq" style="background:#3a2a55;border:2px solid #ff6b9d;box-sizing:border-box"></i><span data-t="s6.lg4"></span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s6.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s6.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 7. Problem 2: finding lost people -->
+<section class="slide" id="s7" data-n="7">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s7.kicker"></p><div class="badges"><span class="badge" data-lv="3"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.3a"></span></span><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2"></span></span></div></div>
+  <h2 class="title" data-t="s7.title"></h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem"></h3><p data-t="s7.a.t"></p></div>
+    <div class="blk"><h3 data-t="h.agents"></h3><p data-t="s7.b.t"></p></div>
+    <div class="blk hl"><h3 data-t="h.result"></h3><p data-t="s7.c.t"></p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s7.demo.h"></h3><button class="btn" id="d-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-search" width="856" height="400" role="img" data-t-label="s7.alt"></canvas><span class="il" data-t="ui.illus"></span></div>
+    <div class="row">
+     <button class="tog" id="d-one" type="button" aria-pressed="false"><span data-t="s7.one"></span></button>
+     <button class="tog" id="d-six" type="button" aria-pressed="true"><span data-t="s7.six"></span></button>
+     <button class="btn" id="d-new" type="button"><span data-t="s7.new"></span></button>
+     <span class="meters"><span><span class="st" id="d-state"></span><b id="d-time">0</b></span></span>
+    </div>
+    <div class="lg"><span><i style="background:#ff6b9d"></i><span data-t="s7.lg1"></span></span><span><i style="background:#ffffff"></i><span data-t="s7.lg2"></span></span><span><i class="sq" style="background:rgba(133,213,255,.35)"></i><span data-t="s7.lg3"></span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s7.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s7.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 8. Problem 3: epidemics -->
+<section class="slide" id="s8" data-n="8">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s8.kicker"></p><div class="badges"><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2"></span></span></div></div>
+  <h2 class="title" data-t="s8.title"></h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem"></h3><p data-t="s8.a.t"></p></div>
+    <div class="blk"><h3 data-t="h.agents"></h3><p data-t="s8.b.t"></p></div>
+    <div class="blk hl"><h3 data-t="h.result"></h3><p><span class="num" data-t="s8.c.num"></span></p><p data-t="s8.c.t"></p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s8.demo.h"></h3><button class="btn" id="e-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-epi" width="856" height="400" role="img" data-t-label="s8.alt"></canvas><span class="il" data-t="ui.illus"></span></div>
+    <div class="row">
+     <span class="rng"><label for="e-home" data-t="s8.slider"></label><input type="range" id="e-home" min="0" max="80" step="10" value="0"><output id="e-home-out" for="e-home">0%</output></span>
+     <button class="btn" id="e-restart" type="button"><span data-t="ui.restart"></span></button>
+    </div>
+    <div class="meters"><span><span data-t="s8.m1"></span><b id="e-peak">0</b></span><span><span data-t="s8.m2"></span><b id="e-total">0</b></span></div>
+    <div class="lg"><span><i style="background:#85d5ff"></i><span data-t="s8.lg1"></span></span><span><i style="background:#ff6b9d"></i><span data-t="s8.lg2"></span></span><span><i style="background:#7a70b8"></i><span data-t="s8.lg3"></span></span><span><i class="sq" style="background:transparent;border:2px dashed #c0b8f6"></i><span data-t="s8.lg4"></span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s8.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s8.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 9. Inside the New York study: agent-based modelling with LLM archetypes (Figure 1 of the paper and its real prompt template).
+     The four short lines under the figure follow its bottom row; the prompt shows what one archetype is asked. -->
+<section class="slide" id="s8b" data-n="9" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s8b.kicker"></p><div class="badges"><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2"></span></span></div></div>
+  <h2 class="title" data-t="s8b.title"></h2>
+  <div class="abm">
+   <div class="abm-l">
+    <div class="abm-fig" dir="ltr"><img src="fig_archetypes.jpg" width="1305" height="768" role="img" data-t-label="s8b.fig"></div>
+    <div class="abm-st">
+     <div class="as" data-step="1"><h3 data-t="s8b.h1"></h3><p data-t="s8b.t1"></p></div>
+     <div class="as" data-step="2"><h3 data-t="s8b.h2"></h3><p data-t="s8b.t2"></p></div>
+     <div class="as" data-step="3"><h3 data-t="s8b.h3"></h3><p data-t="s8b.t3"></p></div>
+     <div class="as" data-step="4"><h3 data-t="s8b.h4"></h3><p data-t="s8b.t4"></p></div>
+    </div>
+   </div>
+   <div class="code abm-p" data-step="2"><h4 data-t="s8b.in"></h4><pre dir="ltr">You are a <b class="ph">{gender}</b> of age <b class="ph">{age}</b>, living in the <b class="ph">{location}</b> region and receiving a monthly income of <b class="ph">{income}</b>.
+The number of new cases in your neighborhood is <b class="ph">{cases}</b>, which is a <b class="ph">{change}</b>% change from the previous month. It has been <b class="ph">{duration}</b> months since the start of the pandemic.
+This month, you have received a stimulus payment of <b class="ph">{payment}</b> to support your living expenses.
+Given these factors, do you choose to isolate at home? (isolation behavior)
+Given these factors, do you choose to work? (employment behavior)
+"There isn’t enough information" and "It is unclear" are not acceptable answers. Give a "Yes" or "No" answer, followed by a period. Give one sentence explaining your choice.</pre><p class="ph-note" data-t="s8b.ph"></p></div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng"></b> <span data-t="s8b.eng"></span></p><p><b data-t="ui.src"></b> <span class="ltr" dir="ltr" data-t="s8b.src"></span></p></div>
+ </div>
+</section>
+
+<!-- 10. Problem 4: fake news -->
+<section class="slide" id="s9" data-n="10">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s9.kicker">Problem 4 · Information</p><div class="badges"><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2">Simulation</span></span><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1b">Expert warning</span></span></div></div>
+  <h2 class="title" data-t="s9.title">A swarm can fake a crowd</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s9.a.t">People trust what many others seem to believe. When many accounts say the same thing, it starts to look true.</p></div>
+    <div class="blk"><h3 data-t="s9.b.h">What researchers built</h3><p data-t="s9.b.t">OASIS is a copy of social media with up to 1 million AI users. In it, researchers reproduced how news spreads, how groups move apart and how people follow the herd.</p></div>
+    <div class="blk hl"><h3 data-t="s9.c.h">The warning</h3><p data-t="s9.c.t">January 2026, journal <i>Science</i>: 22 researchers warn that swarms of AI agents can coordinate by themselves, enter communities and create a false majority.</p></div>
+    </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s9.demo.h">A rumour starts with 3 people. Add a swarm of fake accounts.</h3><button class="btn" id="u-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-rumour" width="856" height="400" role="img" data-t-label="s9.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <button class="tog" id="u-bots" type="button" aria-pressed="false"><span data-t="s9.tog">Fake accounts</span></button>
+     <button class="btn" id="u-restart" type="button"><span data-t="ui.restart">Restart</span></button>
+     <span class="meters"><span><span data-t="s9.m1">Real people who believe it:</span><b id="u-share">0%</b></span></span>
+    </div>
+    <p class="rule" data-t="s9.rule">Rule for each person: I believe it when enough of my contacts say it.</p>
+    <div class="lg"><span><i style="background:#160d33;border:3px solid #85d5ff"></i><span data-t="s9.lg1">does not believe it</span></span><span><i style="background:#edb8ff"></i><span data-t="s9.lg2">believes it</span></span><span><i class="sq" style="background:#ff6b9d"></i><span data-t="s9.lg3">fake account</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s9.eng">OASIS models platforms such as X and Reddit, and every user is an LLM agent. The Science paper asks for practical controls, not voluntary promises.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s9.src">Yang et al., arXiv:2411.11581 (2024) · Schroeder et al., Science, 22 Jan 2026, doi:10.1126/science.adz1697.</span></p></div>
+ </div>
+</section>
+
+<!-- 10. Conclusion: three short things to remember (lines taken from slides 2, 6 and 9) -->
+<section class="slide dark s-end" id="s10" data-n="11" data-steps="3">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s10.kicker"></p></div>
+  <h2 class="title" data-t="s10.title"></h2>
+  <ol class="takes">
+   <li class="take" data-step="1"><span class="n">1</span><span data-t="s10.t1"></span></li>
+   <li class="take" data-step="2"><span class="n">2</span><span data-t="s10.t2"></span></li>
+   <li class="take" data-step="3"><span class="n">3</span><span data-t="s10.t3"></span></li>
+  </ol>
+ </div>
+</section>
+
+<!-- 11. Thank you -->
+<section class="slide dark s-title" id="s11" data-n="12">
+ <div class="stage">
+  <div class="tx">
+   <h1 class="display" data-t="s11.title"></h1>
+   <p class="lead" data-t="s11.sub"></p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="bar" id="bar" dir="ltr">
+ <span class="nav" dir="ltr">
+  <button type="button" id="bPrev" data-t-label="ui.prev"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="count" id="count">1 / 11</span>
+  <button type="button" id="bNext" data-t-label="ui.next"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </span>
+ <span class="pips" id="pips" dir="ltr"></span>
+ <span class="sp"></span>
+ <button type="button" class="timer" id="bTimer" data-t-label="ui.timer">00:00</button>
+ <button type="button" id="bReset" data-t-label="ui.reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button type="button" id="bLang" data-t-label="ui.lang.label"><span data-t="ui.lang"></span></button>
+ <button type="button" id="bFull" data-t-label="ui.full"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button type="button" id="bHelp" data-t-label="ui.help" aria-expanded="false" aria-controls="help">?</button>
+</footer>
+<div class="help" id="help" hidden><span data-t="ui.helptext"></span></div>

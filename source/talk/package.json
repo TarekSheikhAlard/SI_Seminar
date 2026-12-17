@@ -1,0 +1,14 @@
+{
+  "name": "swarm-talk-docx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Builds the two Word talk files (English and Arabic) from talk.en.json and talk.ar.json.",
+  "scripts": {
+    "check": "node check_talk.mjs",
+    "build": "node build_talk.mjs talk.en.json ../../Agents_Swarm_Talk_Easy_Version_1.docx && node build_talk.mjs talk.ar.json ../../Agents_Swarm_Talk_Easy_Version_1_AR.docx"
+  },
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "lang": "en",
+  "title": "Agents with Swarm Intelligence",
+  "subtitle": "Easy-to-memorise version · 12 slides · about 1,900 words · about 15 minutes",
+  "footer": "Agents with Swarm Intelligence · easy version",
+  "thirty": {
+    "heading": "The whole talk in 30 seconds",
+    "paragraphs": [
+      "Many simple AI agents, each looking only at its neighbours and with no boss, can solve problems together. This is swarm intelligence with AI agents. Such swarms already work on real problems: 67 agents set the speed limits on a US highway (26% fewer crashes), six drones found hidden people in a forest, and 8.4 million agents copy New York to test epidemic decisions. Swarms can also fake a crowd, and AI agents make their own rules. Only one of these is a real deployment, so we stay honest about the evidence. The lesson: **simple agents, real problems, mixed swarms — and three questions first.**"
+    ]
+  },
+  "walk": {
+    "heading": "The memory walk",
+    "intro": "Picture one trip through your city. Each place holds a part of the talk:",
+    "items": [
+      "**A highway at night** — 67 speed signs, and none of them is the boss. (Slide 1)",
+      "**Birds over the road** — three rules, and the flock flies as one. (Slide 2)",
+      "**An ant on your phone screen** — it senses, decides and acts. (Slide 3)",
+      "**A line of ants on the pavement** — each ant asks GPT-4o, and they share only the smell on the ground. (Slide 4)",
+      "**A scoreboard at the ant nest** — rules 85, GPT-4o 85. (Slide 5)",
+      "**The highway again** — the signs slow you down gently: 26% fewer crashes. (Slide 6)",
+      "**A forest outside the city** — six drones with heat cameras. (Slide 7)",
+      "**A hospital** — a copy of New York with 8.4 million agents. (Slide 8)",
+      "**Your phone** — a rumour and a crowd of fake accounts. (Slide 9)",
+      "**A café full of robots** — they make their own rules. (Slide 10)",
+      "**A ladder** — how strong is the evidence? (Slide 11)",
+      "**A team photo** — rules, AI agents and people together. (Slide 12)",
+      "**Your front door with three locks** — the three questions, and you are home. (Slides 13–14)"
+    ]
+  },
+  "tricks": {
+    "heading": "Memory tricks",
+    "items": [
+      "**The magic number is 3.** Three features of a swarm · three bird rules · three kinds of brain · three parts of a mixed swarm · three questions · three things to remember.",
+      "**Five problems in the order of a day:** you drive (**roads**) · you walk in a forest (**rescue**) · you feel sick (**health**) · you read the news (**information**) · your AI agents talk to other AI agents (**AI society**).",
+      "**One number for each problem:** −26% · 93.2% · 8.4 million · 1 million · 185,000.",
+      "**Swarm features (3):** Simple rules · Neighbours only · Self-organised.",
+      "**One step of one AI ant (5 boxes):** Read → Send → Decide → Check → Act, then repeat. **NetLogo → Python → GPT-4o.** The ants never talk; they share only the pheromone on the ground.",
+      "**The ant scoreboard:** 85 · 85 = rules · GPT-4o. GPT-4o was the most stable (spread 7, not 20).",
+      "**The evidence ladder (4 steps), from top to bottom:** Deployed · Tested · Simulated · Lab — “**D**o **T**ests **S**imulate **L**ife?”",
+      "**The three questions:** Split? · Measure? · Stop?"
+    ],
+    "outro": "You only need to memorise the **bold** words in the script. Say the rest in your own words."
+  },
+  "cheat": {
+    "heading": "One-page cheat sheet",
+    "intro": "Print this page and keep it next to your laptop.",
+    "columns": [
+      "#",
+      "Slide",
+      "Remember this",
+      "Start"
+    ],
+    "rows": [
+      [
+        "1",
+        "Agents with Swarm Intelligence",
+        "67 AI agents, one real highway, no boss.",
+        "0:00"
+      ],
+      [
+        "2",
+        "A swarm in one minute",
+        "Simple rules · Neighbours only · Self-organised = emergence. Demo: switch off “Fly the same way”.",
+        "0:40"
+      ],
+      [
+        "3",
+        "From ants to AI agents",
+        "Sense → decide → act. Brain: rules, trained model or language model. 4 steps.",
+        "1:50"
+      ],
+      [
+        "4",
+        "How one AI ant thinks, step by step",
+        "NetLogo → Python → GPT-4o → act, at every step. No memory. The ants never talk: pheromone on the ground. 4 steps.",
+        "2:35"
+      ],
+      [
+        "5",
+        "GPT-4o ants did about as well as the original rules",
+        "10 ants · 1000 steps · 5 runs. Rules ≈85 · GPT-4o ≈85 (spread 7, not 20). 2 steps.",
+        "3:25"
+      ],
+      [
+        "6",
+        "67 AI agents manage a real highway",
+        "I-24 · 67 signs · 17 miles · crashes −26%. Demo: switch the agents on.",
+        "4:10"
+      ],
+      [
+        "7",
+        "A drone swarm searches under the trees",
+        "6 drones · 93.2% · 95.9% · 9 minutes instead of 20. Demo: one drone, then six.",
+        "5:40"
+      ],
+      [
+        "8",
+        "8.4 million agents stand for New York City",
+        "One agent per person · 400 queries · real data. Demo: the stay-home slider.",
+        "6:55"
+      ],
+      [
+        "9",
+        "A swarm can fake a crowd",
+        "OASIS: 1 million AI users · Science 2026: a warning. Demo: fake accounts.",
+        "8:15"
+      ],
+      [
+        "10",
+        "AI agents create their own norms",
+        "24 agents · 2% or 67% · 185,000 on Moltbook. Demo: 2, then 6 agents that never change.",
+        "9:35"
+      ],
+      [
+        "11",
+        "How strong is the evidence?",
+        "Deployed → tested → simulated → lab. Only one deployment. 5 steps.",
+        "11:00"
+      ],
+      [
+        "12",
+        "The best swarms are mixed",
+        "Rules + AI agents + people. 4 steps.",
+        "12:05"
+      ],
+      [
+        "13",
+        "Three questions before you use a swarm",
+        "Split? Measure? Stop? Demo: answer with the audience.",
+        "13:10"
+      ],
+      [
+        "14",
+        "Three things to remember",
+        "Simple agents · Real problems · Mixed swarms. 3 steps.",
+        "14:20"
+      ]
+    ],
+    "outro": "Total: about 15:00 at a relaxed 145 words a minute, plus a few seconds for each demo. “Steps” means: press → (or Space) to light up the next point on the same slide. To save time, skip the contract example on slide 13. To fill more time, let the demos on slides 6 and 7 run longer and ask the audience what they see."
+  },
+  "script": {
+    "heading": "The script",
+    "intro": "Words in [square brackets] are actions for you, not words to say.",
+    "slides": [
+      {
+        "heading": "Slide 1  Agents with Swarm Intelligence",
+        "meta": "Start 0:00 · about 0:40 · key: 67 agents, no boss",
+        "remember": "Remember: 67 AI agents. One real highway. No boss.",
+        "paragraphs": [
+          "Good afternoon, everyone. Thank you for coming.",
+          "Let me start with a real story. In **March 2024**, **67 AI agents** started to set the speed limits on a real highway in the USA. Every agent is one speed sign. And here is the surprising part: **no agent is the boss**.",
+          "That is my topic today: many simple AI agents that work together with no boss, and the **real problems in society** that they work on. I will also be honest about **how strong the evidence is**. At the end, you get **three questions** to use in your own work."
+        ]
+      },
+      {
+        "heading": "Slide 2  A swarm in one minute",
+        "meta": "Start 0:40 · about 1:10 · key: three features · demo: switch off one rule",
+        "remember": "Remember: Simple rules · Neighbours only · Self-organised = emergence.",
+        "paragraphs": [
+          "First, what is a swarm? Think of birds, fish or ants. A swarm has **three features**.",
+          "One: **simple rules**. Each member follows a few easy rules. Two: **neighbours only**. It looks only at the members near it, never at the whole group. Three: **self-organised**. Nobody gives orders to everyone, and there is no boss. The group organises itself.",
+          "The result is a group that acts like **one smart body**. Scientists call this **emergence**: the smart behaviour comes from the group, not from one member.",
+          "[Point at the birds.] Each bird here follows only three rules: stay close, keep a distance, and fly the same way. Look at the number: the order in the group is high. [Click “Fly the same way” to switch it off.] Now watch. The birds still stay close, but the flock breaks up, and the order falls. [Click it again.] And the flock comes back. **Nobody gave an order.**",
+          "For the engineers: this is the classic **boids** model from **1987**."
+        ]
+      },
+      {
+        "heading": "Slide 3  From ants to AI agents",
+        "meta": "Start 1:50 · about 0:45 · key: sense, decide, act · 4 steps",
+        "remember": "Remember: An AI agent senses, decides and acts. Its brain: rules, a trained model or a language model.",
+        "paragraphs": [
+          "So where do AI agents come in? [→ step 1] An **AI agent** is a program that works in a loop: it **senses**, it **decides**, and it **acts**. Then it starts again.",
+          "[→ step 2] The brain of each agent can be **fixed rules**, a **trained model**, or a **language model** such as GPT.",
+          "[→ step 3] In a swarm, each agent sees **only a small part** of the world and talks **only to its neighbours**. [Point at the circle.] This agent sees only this circle.",
+          "[→ step 4] Does it work? In the lab, yes: a **2025** study tested it with simulated ants and **GPT-4o**. It ran on a **computer**, not in a physical lab. The authors work at universities and research centres, for example in France and Spain. The AI ants collected **about as much food** as ants with classic rules. **How does one AI ant decide?** Let us look inside."
+        ]
+      },
+      {
+        "heading": "Slide 4  How one AI ant thinks, step by step",
+        "meta": "Start 2:35 · about 0:50 · key: NetLogo → Python → GPT-4o · no memory · pheromone · 4 steps",
+        "remember": "Remember: World → text → GPT-4o → five choices → act, at every step. The ants never talk: the ground is their only shared memory.",
+        "paragraphs": [
+          "This picture comes from the paper itself: **one step of one ant**. [→ step 1] The simulation, called **NetLogo**, **reads the world** around the ant and writes it as **short text**. [Point at the box on the side.] This is the real text.",
+          "[→ step 2] A small **Python** bridge sends the text to **GPT-4o**. The model has **no memory**: every step is a **new question**.",
+          "[→ step 3] GPT-4o answers with **five choices**: move, turn, pick up food, drop pheromone, drop food. The ant does them, and the loop starts again.",
+          "[→ step 4] So how do the ants work together? They **never send messages** to each other. An ant **drops pheromone** on the ground, and the other ants **smell it**. **The ground is their only shared memory.**"
+        ]
+      },
+      {
+        "heading": "Slide 5  GPT-4o ants did about as well as the original rules",
+        "meta": "Start 3:25 · about 0:45 · key: 85 · 85 · spread 7 vs 20 · 2 steps",
+        "remember": "Remember: Rules 85, GPT-4o 85 (more stable). About the same, not exactly the same.",
+        "paragraphs": [
+          "[→ step 1] So what did they find? Ten ants, three food sources, **1000 steps**, five runs. With the **original rules**, the ants brought back about **85** pieces of food. This number is the **total food at the nest** after 1000 steps, the average of the five runs.",
+          "[→ step 2] With **GPT-4o** as the brain: also about **85**. And more stable: the spread between runs was about **7**, not **20**. Not a perfect copy, but **about as good**.",
+          "But a lab is not society. **What happens with real problems?** Let me show you five of them."
+        ]
+      },
+      {
+        "heading": "Slide 6  67 AI agents manage a real highway",
+        "meta": "Start 4:10 · about 1:30 · key: I-24 · 67 signs · 17 miles · −26% · demo: switch the agents on",
+        "remember": "Remember: 67 signs = 67 agents. 26% fewer crashes. 35 million decisions.",
+        "paragraphs": [
+          "Problem one: **roads**. You know this moment. Traffic suddenly slows down, and the driver in front of you **brakes hard**. Hard braking causes **crashes**.",
+          "On highway **I-24 near Nashville**, in the USA, there are **67 speed-limit signs** on **17 miles** of road. Each sign is **one AI agent**. It looks at the traffic near it, it sees what its neighbour sign decided, and it sets the speed limit. So drivers slow down **early and gently**, not suddenly.",
+          "The result: in the first data from the authors, the crash rate went down by **26 percent**. The agents made about **35 million decisions** in six months. And one important detail: **safety rules can override** the agents at any time.",
+          "[Point at the slow zone.] Here is a small simulation. There is a slow zone on this highway. Look at the pink flashes: every flash is a hard brake. [Click “AI agents”.] Now every sign is an agent. The signs before the slow zone show lower limits, step by step. Watch the number of hard brakes: it goes down to almost zero, and the average speed stays about the same.",
+          "This is only an illustration, not the study data. But it shows the idea."
+        ]
+      },
+      {
+        "heading": "Slide 7  A drone swarm searches under the trees",
+        "meta": "Start 5:40 · about 1:15 · key: 6 drones · 93.2% · 95.9% · 641 seconds · demo: one drone, then six",
+        "remember": "Remember: Six real drones found two hidden people. About 9 minutes instead of 20.",
+        "paragraphs": [
+          "Problem two: **rescue**. A person is lost in a forest. From the air, **the trees hide the ground**. And every minute counts.",
+          "In a 2024 study, **six real drones** flew as **one swarm**. In a thick forest they looked for **two hidden people** with **heat cameras**. They found both.",
+          "Over three field tests, **93.2 percent** of the alarms were real targets, and **95.9 percent** of the real targets were found.",
+          "A second study, from **2026**, used a **simulated** swarm of **three drones**. It found the person **641 seconds faster** than real ground teams. That is about **9 minutes instead of 20**.",
+          "[Click “One drone”.] Let us see why a swarm helps. One drone must search every part of the forest alone. [Wait a few seconds, then click “Six drones”.] Six drones share the forest. Each one flies to the nearest free area. When one drone senses heat, it **calls the others**, and they come to help. Same forest, same hidden person, but much faster."
+        ]
+      },
+      {
+        "heading": "Slide 8  8.4 million agents stand for New York City",
+        "meta": "Start 6:55 · about 1:20 · key: 8.4 million agents · 400 queries · demo: the stay-home slider",
+        "remember": "Remember: A copy of New York in a computer, one agent for each person.",
+        "paragraphs": [
+          "Problem three: **health**. In an epidemic, leaders must decide fast. Close offices? Ask people to stay home? But they **cannot test a decision on real people first**.",
+          "So researchers built a **copy of New York City** inside a computer, with **8.4 million agents**. That is about **one agent for each person**. A **language model** helps the agents act like people. For example: do I go to work today, or do I stay home?",
+          "The model was fitted to **real data** on COVID-19 cases and on unemployment. So leaders can test a decision in the computer before they try it in the city.",
+          "How can you ask a language model 8.4 million questions each time the agents decide? You do not. Agents with the same profile share one answer. About **400 questions** are enough for one decision of all 8.4 million agents.",
+          "[Move the slider to 60%.] In this small model, more people now stay home. Look at the chart: the peak of sick people is much lower than in the previous run, the dashed line. This is the kind of question that these big simulations answer."
+        ]
+      },
+      {
+        "heading": "Slide 9  A swarm can fake a crowd",
+        "meta": "Start 8:15 · about 1:20 · key: OASIS · 1 million AI users · Science 2026 · 22 researchers · demo: fake accounts",
+        "remember": "Remember: When many accounts say it, it looks true. This is a warning, not a measured attack.",
+        "paragraphs": [
+          "Problem four: **information**. People trust what **many others seem to believe**. When many accounts say the same thing, it starts to look true.",
+          "Researchers built **OASIS**, a copy of social media with **up to 1 million AI users**. In it, they reproduced effects from real life: how news spreads, how groups move apart, and how people **follow the herd**.",
+          "In **January 2026**, in the journal **Science**, **22 researchers** published a warning. Swarms of AI agents can **coordinate by themselves**, enter communities, and create a **false majority**.",
+          "Please note: this is a **warning from experts**. It is **not a measured attack**.",
+          "[Point at the network.] Here is a network of people. A rumour starts with three people. Each person follows one rule: I believe it when enough of my contacts say it. Without help, the rumour stays small. [Click “Fake accounts”.] Now I add ten fake accounts, and each one talks to many people. Watch the number: soon almost everyone believes the rumour. The fake accounts gave no new facts. They only made the rumour **look popular**."
+        ]
+      },
+      {
+        "heading": "Slide 10  AI agents create their own norms",
+        "meta": "Start 9:35 · about 1:25 · key: 24 agents · 2% or 67% · Moltbook · 185,000 · demo: agents that never change",
+        "remember": "Remember: A crowd of AI agents makes its own rules. A small group that never changes can flip everyone.",
+        "paragraphs": [
+          "Problem five is new: a **society of AI agents**. Soon, many AI agents will talk to each other, in companies and online. So what does a **crowd of AI agents** do?",
+          "In a 2025 experiment, groups of **24 AI agents** played a simple naming game. They agreed on shared rules **by themselves**. No human told them which rule to use.",
+          "Two results surprised the researchers. First, the group became **biased**, even when **no single agent** was biased. Second, a **committed group** could flip everyone. With one model, in a larger group of **48** agents, **one agent** was enough: that is **2 percent**. With another model, it took **67 percent**, so that group was not a minority any more.",
+          "And this is not only in the lab. On **Moltbook**, a social network **only for AI agents**, about **185,000** agents were active. Their crowd showed many of the same patterns as **human communities**.",
+          "[Move the slider to 2.] Here are 24 agents with one old norm. The agents with a white ring never change. With two of them, the old norm holds. [Move the slider to 6.] With six, the whole group flips. In this small model, the tipping point is about four agents."
+        ]
+      },
+      {
+        "heading": "Slide 11  How strong is the evidence?",
+        "meta": "Start 11:00 · about 1:05 · key: the ladder · three honest facts · 5 steps",
+        "remember": "Remember: Deployed → tested → simulated → lab. Only the highway is deployed.",
+        "paragraphs": [
+          "Now, an **honest check**: a ladder of evidence with four steps.",
+          "[→ step 1] At the top: **deployed in real life**. There is only one: the highway with 67 agents.",
+          "[→ step 2] Next: **real tests or real data**. The six real drones in the forest. The 185,000 agents on Moltbook. And groups of 25 people who work with AI agents; more about them in a moment.",
+          "[→ step 3] Then **simulations**: 8.4 million agents for New York, 1 million simulated users, and the rescue swarm of three drones.",
+          "[→ step 4] At the bottom: **lab experiments and expert warnings**. The 24 agents and their norms, and the warning in Science.",
+          "[→ step 5] So, three honest facts. **One**: only one study shows a real deployment. We found none in hospitals, farming or water networks. **Two**: several studies are **preprints**, so other scientists have not reviewed them yet. **Three**: every number comes from **the authors themselves**. We found **no independent repeat**."
+        ]
+      },
+      {
+        "heading": "Slide 12  The best swarms are mixed",
+        "meta": "Start 12:05 · about 1:05 · key: rules + AI agents + people · 4 steps",
+        "remember": "Remember: Rules + AI agents + people. Every success had a person or a safety rule.",
+        "paragraphs": [
+          "So what works? The best swarms are **mixed**. **Rules** are safe and easy to check. **AI agents** are flexible in new situations. **People** bring judgement and responsibility.",
+          "[→ step 1] On the **highway**, the agents decide, but **safety rules** can override them.",
+          "[→ step 2] In the **forest**, a **human pilot** led the swarm to the area, and **a person confirmed** what the swarm found.",
+          "[→ step 3] In the **lab**, a **mixed** ant colony, half rules and half GPT-4o, collected **the most food**.",
+          "[→ step 4] And with **people**: groups of **25 people**, connected by AI agents, did better than **72 percent** of the people who answered alone. It was a small study about a sports game, so it is a first sign, not a proof.",
+          "Every success in this talk had **a person or a safety rule** in the loop."
+        ]
+      },
+      {
+        "heading": "Slide 13  Three questions before you use a swarm",
+        "meta": "Start 13:10 · about 1:10 · key: Split? Measure? Stop? · demo: answer with the audience",
+        "remember": "Remember: Split? Measure? Stop? Three times yes = start with a small test.",
+        "paragraphs": [
+          "Here is your **checklist**: three questions before you use a swarm.",
+          "**One**: can the job be **split** into many small, local jobs? **Two**: can you **measure** success with a number, for example crashes, minutes or people found? **Three**: is a **person responsible**, and can a **safety rule stop** the agents?",
+          "Let us test the highway together. Can the job be split? Yes, one sign for each part of the road. [Click “Yes”.] Can we measure success? Yes, with crashes. [Click “Yes”.] Can a safety rule stop the agents? Yes. [Click “Yes”.] Three times yes: a **good candidate**. Start with a **small test** and measure it.",
+          "Now a different idea: a swarm of agents that writes **one long contract**, step by step. Can the job be split into local jobs? Not really. [Click “No”.] Can we measure a good contract with one number? Not easily. [Click “No”.] The verdict: one agent or a simple program is **safer and cheaper**.",
+          "And remember the cost. Multi-agent systems typically use **3 to 10 times more tokens**. In a Google test, a team of agents was **80.9 percent better** than one agent on a parallel task, but agent teams were **39 to 70 percent worse** on a step-by-step task."
+        ]
+      },
+      {
+        "heading": "Slide 14  Three things to remember",
+        "meta": "Start 14:20 · about 0:40 · key: simple agents · real problems · mixed swarms · 3 steps",
+        "remember": "Remember: Simple agents, self-organised · Real problems, one deployment · Mixed swarms, three questions.",
+        "paragraphs": [
+          "Let me finish with **three things to remember**.",
+          "[→ step 1] **One**: a swarm is **many simple agents**. They see **neighbours only** and **organise themselves**.",
+          "[→ step 2] **Two**: swarms of AI agents already work on **real problems**: roads, rescue, epidemics. But so far, only **one** is a real deployment.",
+          "[→ step 3] **Three**: the best swarms are **mixed**: rules, AI agents and people. And before you build one, ask the **three questions**.",
+          "Remember the highway: 67 agents, no boss, and fewer crashes. **Thank you.** I am happy to take your questions."
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "heading": "Questions you may get",
+    "items": [
+      {
+        "q": "Is a swarm of AI agents the same as ChatGPT?",
+        "a": "No. ChatGPT is one agent that talks with you. A swarm is many agents that work together. Some agents in a swarm use a language model like GPT as their brain. Others use simple rules or a trained model."
+      },
+      {
+        "q": "Do the AI ants talk to each other?",
+        "a": "No. They never send messages. Each ant asks GPT-4o alone, and the model does not remember earlier steps. The ants work together only through the pheromone that they leave on the ground: the other ants smell it at their next step. This is called stigmergy, which means working together through traces in the environment."
+      },
+      {
+        "q": "Did the GPT-4o ants copy the original ant rules exactly?",
+        "a": "Not exactly. They brought back about the same amount of food (about 85 units, like the rules), and their result changed less between runs. But they behaved a bit differently: for example, they needed a few more steps to carry food home. The authors call the result comparable, not identical."
+      },
+      {
+        "q": "What does the number 85 mean?",
+        "a": "It is the total amount of food that the ants brought back to the nest in 1000 steps. The unit is a piece of food. The authors ran each test 5 times with different seeds, and 85 is the average. It is not a percentage. It is also not a maximum: the authors suggest longer runs so that the colony has time to collect \"any remaining pieces of food\", so some food was still left after 1000 steps. I did not find the total amount of food in the world in the paper."
+      },
+      {
+        "q": "Did the agents really cut crashes by 26 percent?",
+        "a": "That is the first data from the authors. No independent team has checked it yet, and other things, like the weather and the amount of traffic, also change the number of crashes. So it is a promising result, not a final proof."
+      },
+      {
+        "q": "Why many small agents and not one big AI?",
+        "a": "Local agents react fast to local data, and the system keeps working when one agent fails. But for step-by-step tasks, one agent is often better: in the Google test, agent teams were 39 to 70 percent worse on such tasks."
+      },
+      {
+        "q": "Can AI swarms really change public opinion?",
+        "a": "The Science paper is a warning from 22 experts. It describes what is possible. It does not measure a real attack. The authors ask for practical controls, not voluntary promises."
+      },
+      {
+        "q": "What does a swarm cost?",
+        "a": "More than one agent. Multi-agent systems typically use 3 to 10 times more tokens. So start with a small test and measure whether the extra cost pays for itself."
+      },
+      {
+        "q": "Are the demos in the slides real data?",
+        "a": "No. They are small illustrations that I built to show the idea. The numbers from the studies are in the text on each slide, with the source below it."
+      }
+    ]
+  },
+  "sources": {
+    "heading": "Sources",
+    "intro": "The same sources as on the slides. “Preprint” means that other scientists have not reviewed the paper yet.",
+    "items": [
+      "Reynolds, C. W., Flocks, herds and schools: a distributed behavioral model, SIGGRAPH (1987). The boids model on slide 2.",
+      "Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint. Ants guided by GPT-4o (slides 3, 4, 5 and 12).",
+      "Zhang et al., arXiv:2503.01017 (2025), preprint. 67 AI agents on highway I-24 (slide 6).",
+      "Nathan et al., arXiv:2407.10754 (2024), preprint. Six real drones in a forest (slide 7).",
+      "Bialas et al., Drones 10(2):79 (2026). A simulated swarm of 3 drones, 641 seconds faster (slide 7).",
+      "Chopra et al., arXiv:2409.10568 (2024), preprint. 8.4 million agents for New York City (slide 8).",
+      "Yang et al., arXiv:2411.11581 (2024). OASIS, up to 1 million AI users (slide 9).",
+      "Schroeder et al., Science, 22 Jan 2026, doi:10.1126/science.adz1697. The warning on AI swarms (slide 9).",
+      "Ashery et al., Science Advances 11(20), 2025. 24 AI agents create their own norms (slide 10).",
+      "De Marzo et al., arXiv:2602.09270 (2026), preprint. About 185,000 agents on Moltbook (slide 10).",
+      "Rosenberg et al., IEEE UEMCON 2024, arXiv:2410.03690. Groups of 25 people connected by AI agents (slide 12).",
+      "Anthropic, Claude blog, 23 Jan 2026. Multi-agent systems use 3 to 10 times more tokens (slide 13).",
+      "Kim and Liu, Google Research blog, 28 Jan 2026. +80.9% on a parallel task, 39–70% worse on step-by-step tasks (slide 13)."
+    ]
+  }
+}

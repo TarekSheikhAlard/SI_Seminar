@@ -1,0 +1,113 @@
+{
+  "lang": "ar",
+  "title": "Practise: كلامك بعد التصحيح",
+  "subtitle": "ورقة تمرين جديدة · كلماتك أنت · تم تصحيح الأخطاء فقط",
+  "footer": "Practise · وكلاء الذكاء الاصطناعي بذكاء السرب",
+  "script": {
+    "heading": "كلامك بعد التصحيح (بالإنجليزية)",
+    "intro": "هذه كلماتك وهذا ترتيبك. تم تصحيح الأخطاء فقط.",
+    "slides": [
+      {
+        "heading": "وكلاء الذكاء الاصطناعي بذكاء السرب (Agents with Swarm Intelligence)",
+        "meta": "حوالي 123 كلمة · حوالي 1:00",
+        "paragraphs": [
+          "Hi, this is Tariq Sheikh Al-Ard. For those who don't know me, I'm a software engineer.",
+          "Today I'm going to present my seminar about agents with swarm intelligence. We are going to look at real-life problems solved by agents with swarm intelligence.",
+          "We are going to compare agents guided by simple rules and agents guided by GPT-4o, on an ant simulation problem using NetLogo.",
+          "After that, we are going to see how swarm intelligence with agents reduced car accidents on a highway, using dynamic speed signs that set the best speed along the highway.",
+          "And then we are going to see how we can use GPT models to simulate a very large set of humans inside New York City. So let's get started."
+        ]
+      },
+      {
+        "heading": "سرب في دقيقة واحدة (A swarm in one minute)",
+        "meta": "حوالي 125 كلمة · حوالي 0:58",
+        "paragraphs": [
+          "From our previous seminar, let us remember the simple rules of swarm intelligence. Swarm intelligence consists of simple agents, or individuals. These individuals follow simple rules.",
+          "Each of these agents looks only at a part of the problem and tries to solve that part, not the full problem. It doesn't have the full picture, and these agents collaborate with each other. So they are self-organised to solve the problem.",
+          "The result is a group acting like one smart body. For example, if this is just a random group, it will move in a random way. If we only keep a distance, the birds may move away from each other. But if they stay close and fly the same way, the group will be more organised."
+        ]
+      },
+      {
+        "heading": "من النمل إلى وكلاء الذكاء الاصطناعي (From ants to AI agents)",
+        "meta": "حوالي 102 كلمة · حوالي 0:47",
+        "paragraphs": [
+          "So, what is an AI agent? An AI agent is a program that can sense, decide, and act. The main brain of an AI agent could be simple rules, a trained model, or a GPT model.",
+          "Each agent, as we said previously, sees just a part of the problem and collaborates with other agents, in order to see the full picture and solve the full problem.",
+          "In 2025, researchers from Spain and France used a program called NetLogo. This program is used to simulate swarms, such as ants and birds. They compared the fixed rules in NetLogo with a GPT model, GPT-4o."
+        ]
+      },
+      {
+        "heading": "كيف تفكر نملة ذكاء اصطناعي واحدة، خطوة بخطوة (How one AI ant thinks, step by step)",
+        "meta": "حوالي 134 كلمة · حوالي 1:02",
+        "paragraphs": [
+          "So, NetLogo is a program used to simulate swarms, like ants or birds. NetLogo initializes the environment, which includes the pheromone concentration, and then they use a Python extension. This Python extension calls the OpenAI GPT-4o model. It writes the prompt.",
+          "For example: imagine that you are an ant, and the pheromone concentration at this point is, for example, 1.1. What is the next move that you suggest? Then the large language model processes the information and returns the result, like move forward, rotate, pick up food, or drop pheromone. Then the action is executed: it affects the ant's behaviour, and it affects the environment again.",
+          "There is no direct communication between the agents. The shared memory is handled by the NetLogo environment, which includes the board, each ant's position, and the pheromone concentrations."
+        ]
+      },
+      {
+        "heading": "نمل GPT-4o كان جيداً مثل القواعد الأصلية (GPT-4o ants did about as well as the original rules)",
+        "meta": "حوالي 112 كلمة · حوالي 0:52",
+        "paragraphs": [
+          "So, the chart shows that both the GPT-4o ants and the original rules of NetLogo returned about 85 units of food. So they have similar results, but with the original rules there is a difference of about 20 units between runs, while GPT-4o is more reliable and stable: just 7 units of difference between the five runs.",
+          "We have 10 ants, 3 food sources, 1,000 steps, and 5 runs, in the same world. Only the brain of the ant changes.",
+          "So from this experiment, we can say that GPT models may be used as simulation models for more complicated scenarios, like humans or cars. This is the main objective of the experiment."
+        ]
+      },
+      {
+        "heading": "وكلاء ذكاء اصطناعي يديرون طريقاً سريعاً حقيقياً (AI agents manage a real highway)",
+        "meta": "حوالي 111 كلمة · حوالي 0:52",
+        "paragraphs": [
+          "In this part, we are demonstrating how agents can collaborate with each other to manage the speed of cars on a highway.",
+          "On a real highway, traffic may slow down. Slowing down may cause drivers to brake hard, and hard braking causes crashes.",
+          "On a highway in the USA, there are 67 speed-limit signs on 17 miles of road. Each sign is one AI agent. It looks at the traffic near it and sets the speed limit.",
+          "Here we can see that the speed is fixed. Now we are going to control the speed much more, so there will be fewer crashes.",
+          "These dynamic signs helped reduce crashes: 26% fewer crashes."
+        ]
+      },
+      {
+        "heading": "سرب طائرات مسيّرة يبحث تحت الأشجار (A drone swarm searches under the trees)",
+        "meta": "حوالي 189 كلمة · حوالي 1:28",
+        "paragraphs": [
+          "What will happen if someone is lost in a dense forest? In 2024, researchers used drones that collaborate with each other to find a person. Each drone is guided by an agent. So the drones collaborate with each other to find a missing person in a dense forest. Each minute could be critical for rescuing a person.",
+          "Six drones collaborated and worked as one swarm. They derived the collaboration algorithm from the famous particle swarm optimization, which is also derived from studying bird swarms.",
+          "The result: around 93% of the alerts were real targets, and the drones found around 96% of the real targets. So they rarely missed anyone.",
+          "Let us see, for example, if we use just one drone, it will find the person in around 6 seconds. But if we use multiple drones, it will find the person in around 4.7 seconds.",
+          "In the real study, the ground team found the person in around 20 minutes, but the drones found the person in around 10 minutes.",
+          "So the idea is simple: each drone represents an agent, and the agents collaborate with each other to rescue a person."
+        ]
+      },
+      {
+        "heading": "8.4 مليون وكيل يمثّلون مدينة نيويورك (8.4 million agents stand for New York City)",
+        "meta": "حوالي 139 كلمة · حوالي 1:05",
+        "paragraphs": [
+          "In an epidemic, leaders must decide fast. Should they close offices? Should they ask people to stay home? But they cannot test a decision on real people first.",
+          "So researchers built a copy of New York City inside a computer, with 8.4 million agents. That is about one agent for each person. A language model helps the agents act like people. For example: do I go to work today, or do I stay home?",
+          "The model was fitted to real data on COVID-19 cases and on unemployment. So leaders can test a decision in the computer before they try it in the city.",
+          "Here is a small simulation. Let us move the slider so that more people stay home. Look at the chart: the peak of sick people is much lower than in the previous run, the dashed line."
+        ]
+      },
+      {
+        "heading": "كيف يقرّر 8.4 مليون وكيل (How 8.4 million agents decide)",
+        "meta": "حوالي 111 كلمة · حوالي 0:52",
+        "paragraphs": [
+          "Now let us look inside the study. How do 8.4 million agents decide? The population has one agent for each person.",
+          "Similar people are grouped into archetypes, and each archetype gets one prompt. The language model gives one answer for each archetype, and it is asked three times for each one. The share of Yes answers becomes the chance for that group. Then each person draws its own choice from that chance.",
+          "So we do not ask the model 8.4 million questions. About 400 questions are enough for one decision of all the agents.",
+          "This is the real prompt for one archetype. The words in curly brackets change for each archetype."
+        ]
+      },
+      {
+        "heading": "السرب يستطيع أن يزيّف حشداً (A swarm can fake a crowd)",
+        "meta": "حوالي 129 كلمة · حوالي 1:00",
+        "paragraphs": [
+          "People usually trust what many others seem to believe. When many accounts say the same thing, it starts to look true.",
+          "OASIS is a copy of social media with up to 1 million AI users. Researchers used it to reproduce how news spreads, how groups move apart, and how people follow the herd.",
+          "Researchers warn that swarms of AI agents can coordinate by themselves, enter communities, and create a false majority.",
+          "Now we can see an illustration. For example, here are the fake accounts. We can see a rumor spreading, and a lot of people start to believe it. Without fake accounts, only around 2 or 3 people believe it.",
+          "So this is the point: fake agents can spread rumors through social media, and people start to believe them."
+        ]
+      }
+    ]
+  }
+}

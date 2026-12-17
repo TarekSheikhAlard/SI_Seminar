@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents with Swarm Intelligence</title>
+<style>
+:root{
+  /* Devista Design System 2026 tokens.
+     Layout: every slide is a 1920x1080 stage, scaled to fit the window. The slides sit side by side
+     in one horizontal scroll-snap deck. A slim control bar sits below the deck. */
+  --indigo:#30157e; --indigo-80:#594498; --indigo-50:#988abe; --indigo-20:#d6d0e5;
+  --slate:#8071ec; --slate-50:#c0b8f6; --slate-20:#e6e3fb;
+  --blue:#0babff; --blue-50:#85d5ff;
+  --ink:#0f0823; --ink-80:#3f394f; --white:#ffffff;
+  --pink:#edb8ff; --hot:#ff6b9d;
+  --g-pinkpurple:linear-gradient(60deg,#edb8ff 0%,#6148ff 100%);
+  --g-purple:linear-gradient(60deg,#30157e 0%,#8071ec 100%);
+  --r-badge:10px; --r-md:20px; --r-card:30px; --r-pill:100px;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"League Gothic","Arial Narrow","Inter",system-ui,sans-serif;
+  --arabic:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --s:1;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:var(--ink);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* deck and stage */
+.deck{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:var(--white)}
+.slide.dark{background:radial-gradient(60% 70% at 88% 0%,rgba(97,72,255,.55),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(11,171,255,.24),transparent 70%),var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--s));transform-origin:50% 50%;padding:62px 100px 54px;display:flex;flex-direction:column;font-size:27px;line-height:1.45;color:var(--ink);text-align:start}
+html[lang="ar"] .stage{font-family:var(--arabic);line-height:1.6}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--sans)}
+.stage b{font-weight:600}
+
+/* top line, badges, title */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:46px}
+.kicker{margin:0;font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+html[lang="ar"] .kicker{letter-spacing:0;font-size:24px}
+.dark .kicker{color:var(--slate-50)}
+.badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.badge{display:inline-flex;align-items:center;gap:12px;padding:7px 20px;border-radius:var(--r-pill);font-size:22px;line-height:1.3;font-weight:600;background:var(--slate-20);color:var(--indigo);white-space:nowrap}
+.dots{display:inline-flex;gap:5px;direction:ltr}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--indigo);background:transparent}
+[data-lv="4"]>.dots i,[data-lv="3"]>.dots i:nth-child(-n+3),[data-lv="2"]>.dots i:nth-child(-n+2),[data-lv="1"]>.dots i:nth-child(1){background:var(--indigo)}
+.badge[data-lv="4"]{background:var(--indigo);color:var(--white)}
+.badge[data-lv="4"] .dots i{border-color:var(--white);background:var(--white)}
+.title{margin:12px 0 0;font-size:60px;line-height:1.14;font-weight:600;letter-spacing:-.01em;color:var(--indigo)}
+html[lang="ar"] .title{letter-spacing:0;line-height:1.3;font-weight:700;font-size:56px}
+
+/* two columns: story and demo */
+.cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 900px;gap:60px;margin-top:30px;align-items:start}
+.story{display:flex;flex-direction:column;gap:20px;font-size:26px}
+.blk h3,.demo .lbl{margin:0 0 2px;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo-80)}
+html[lang="ar"] .blk h3{letter-spacing:0;font-size:24px}
+.blk p{margin:0}
+.blk.hl{background:var(--slate-20);border-radius:var(--r-md);padding:16px 24px 18px}
+.num{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--sans);font-size:72px;line-height:1.08;font-weight:600;letter-spacing:-.02em;color:var(--indigo);background:var(--g-purple);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[lang="ar"] .num{font-family:var(--arabic);letter-spacing:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile .num{font-size:58px}
+.tile p{font-size:24px;line-height:1.35}
+.cap{margin-top:6px !important;font-size:22px;color:var(--ink-80)}
+.also{margin:0}
+.plain{margin:0;font-weight:600;color:var(--indigo)}
+.say{margin:4px 0 0;font-size:30px;line-height:1.4;font-weight:500}
+.say b{color:var(--indigo)}
+
+/* slide 2: what makes a swarm */
+.props{display:flex;flex-direction:column;gap:16px}
+.prop{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;border:2px solid var(--indigo-20);border-radius:var(--r-md);padding:16px 24px}
+.n{width:64px;height:64px;border-radius:50%;background:var(--g-purple);color:var(--white);font-family:var(--sans);font-size:32px;font-weight:600;display:grid;place-items:center;flex:none}
+.prop h3{margin:0;font-size:32px;line-height:1.25;font-weight:600;color:var(--indigo)}
+.prop p{margin:0;color:var(--ink-80)}
+
+/* click steps: every step can be read at rest; the current step is marked */
+.steps{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.step{border-radius:var(--r-md);padding:10px 22px;border-inline-start:6px solid var(--indigo-20);color:var(--ink-80);transition:background .25s,border-color .25s,color .25s}
+.step h3{margin:0;font-size:30px;line-height:1.3;font-weight:600;color:var(--indigo-80)}
+.step p{margin:2px 0 0}
+.step.is-on{color:var(--ink);border-inline-start-color:var(--slate)}
+.step.is-on h3{color:var(--indigo)}
+.step.is-now{background:var(--slate-20);border-inline-start-color:var(--indigo)}
+.ask{margin:10px 0 0;font-size:30px;line-height:1.35;font-weight:600;color:var(--indigo)}
+#s3 .steps{gap:34px}
+#s3 .step{padding:14px 22px}
+
+/* demo card */
+.demo{width:900px;background:var(--ink);color:var(--white);border-radius:var(--r-card);padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 34px 70px -34px rgba(48,21,126,.6)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.dh h3{margin:0;font-size:24px;line-height:1.3;font-weight:600;color:var(--white)}
+.cvw{position:relative;flex:none;width:856px;height:400px;border-radius:var(--r-md);overflow:hidden;background:#160d33}
+.cvw canvas{display:block;width:856px;height:400px}
+.cvw .il{position:absolute;right:12px;bottom:10px;padding:3px 14px;border-radius:var(--r-badge);background:rgba(15,8,35,.8);font-size:22px;line-height:1.4;font-style:italic;color:var(--slate-50);pointer-events:none}
+html[lang="ar"] .cvw .il{font-style:normal}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px}
+.tog,.btn{font-size:22px;font-weight:600;line-height:1;color:var(--white);border-radius:var(--r-pill);padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:2px solid var(--slate);background:transparent;transition:background .15s,border-color .15s}
+html[lang="ar"] .tog,html[lang="ar"] .btn{line-height:1.3;padding:7px 18px}
+.tog::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none}
+.tog[aria-pressed="true"]{background:var(--slate)}
+.tog[aria-pressed="true"]::before{background:var(--white)}
+.btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.tog:hover,.btn:hover{border-color:var(--pink)}
+.meters{display:flex;gap:6px 30px;flex-wrap:wrap;align-items:baseline;font-size:22px;color:var(--slate-50);min-height:42px}
+.meters b{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-left:8px;font-size:32px;line-height:1.2;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums}
+html[dir="rtl"] .meters b{margin-left:0;margin-right:8px}
+.meters .st{font-size:24px;font-weight:600;color:var(--pink)}
+.lg{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;font-size:22px;line-height:1.35;color:var(--slate-50)}
+.lg>span{display:inline-flex;align-items:center;gap:8px}
+.lg i{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
+.lg i.sq{border-radius:3px}
+.rule{margin:0;font-size:22px;line-height:1.35;color:var(--white)}
+.rng{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--white);white-space:nowrap}
+.rng input{flex:1 1 120px;min-width:120px;width:120px;height:30px;accent-color:var(--blue);cursor:pointer}
+.rng output{display:inline-block;direction:ltr;unicode-bidi:isolate;min-width:7ch;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+html[lang="ar"] .rng output{direction:rtl}
+
+/* slide 3: the agent loop */
+.loop{display:flex;align-items:center;justify-content:center;gap:16px;min-height:64px;font-size:24px;font-weight:600}
+.loop .p{padding:10px 28px;border-radius:var(--r-pill);border:2px solid var(--slate);color:var(--white)}
+.loop .ar::before{content:"\2192";color:var(--slate-50);font-family:var(--sans)}
+html[dir="rtl"] .loop .ar::before{content:"\2190"}
+@keyframes lit{0%,28%{background:var(--slate)}36%,100%{background:transparent}}
+.is-cur .loop .p{animation:lit 3.6s infinite}
+.is-cur .loop .p.p2{animation-delay:1.2s}
+.is-cur .loop .p.p3{animation-delay:2.4s}
+
+/* slide footer */
+.foot{margin-top:16px;padding-top:14px;border-top:2px solid var(--indigo-20);font-size:22px;line-height:1.4;color:var(--ink-80)}
+.foot p{margin:0}
+.foot b{color:var(--indigo)}
+
+/* slide 1: title */
+.s-title .stage{color:var(--white)}
+.s-title canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.6}
+.s-title .tx{position:relative;margin:auto 0}
+.display{margin:16px 0 0;font-family:var(--display);font-size:196px;line-height:.94;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--pink);background:var(--g-pinkpurple);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[lang="ar"] .display{font-family:var(--arabic);font-size:118px;line-height:1.28;font-weight:700;letter-spacing:0;padding-bottom:10px}
+.lead{margin:24px 0 0;max-width:1300px;font-size:38px;line-height:1.35;font-weight:500;color:var(--white)}
+.hint{position:absolute;inset-inline-start:100px;bottom:54px;margin:0;font-size:22px;color:var(--slate-50)}
+
+/* slide 9: the evidence ladder */
+.cols.lad{grid-template-columns:minmax(0,1fr) 610px;gap:44px}
+.rungs{display:flex;flex-direction:column;gap:18px}
+.rung{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:22px 26px;border-radius:var(--r-md);border:2px solid var(--indigo-20);color:var(--ink-80);transition:background .25s,border-color .25s,color .25s}
+.rung .dots{gap:7px}
+.rung .dots i{width:22px;height:22px;border-width:3px;border-color:var(--indigo-80)}
+.rung[data-lv="4"]>.dots i,.rung[data-lv="3"]>.dots i:nth-child(-n+3),.rung[data-lv="2"]>.dots i:nth-child(-n+2),.rung[data-lv="1"]>.dots i:nth-child(1){background:var(--indigo-80)}
+.rung h3{margin:0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:30px;line-height:1.3;font-weight:600;color:var(--indigo-80)}
+.rung small{font-size:22px;font-weight:600;color:var(--indigo);background:var(--slate-20);padding:2px 14px;border-radius:var(--r-pill)}
+.rung p{margin:2px 0 0;font-size:25px;line-height:1.4}
+.rung.is-on{color:var(--ink);border-color:var(--slate)}
+.rung.is-on h3{color:var(--indigo)}
+.rung.is-now{background:var(--slate-20);border-color:var(--indigo)}
+.facts{background:var(--ink);color:var(--white);border-radius:var(--r-card);padding:28px 32px;border:3px solid transparent;transition:border-color .25s}
+.facts.is-now{border-color:var(--pink)}
+.facts h3{margin:0 0 12px;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-50)}
+html[lang="ar"] .facts h3{letter-spacing:0;font-size:24px}
+.facts ol{margin:0;padding:0;list-style:none;counter-reset:f;display:flex;flex-direction:column;gap:16px}
+.facts li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:16px;font-size:25px;line-height:1.4}
+.facts li::before{content:counter(f);width:44px;height:44px;border-radius:50%;background:var(--g-pinkpurple);color:var(--ink);font-family:var(--sans);font-size:24px;font-weight:600;display:grid;place-items:center}
+
+/* slide 10: the mix */
+.mix{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:22px;align-items:stretch;margin-top:30px}
+.mixc{border-radius:var(--r-card);padding:26px 32px;color:var(--white);background:var(--indigo)}
+.mixc.m2{background:var(--g-purple)}
+.mixc.m3{background:var(--ink)}
+.mixc h3{margin:0;font-size:40px;line-height:1.2;font-weight:600}
+.mixc p{margin:6px 0 0;font-size:27px}
+.plus{align-self:center;font-family:var(--sans);font-size:72px;line-height:1;font-weight:600;color:var(--slate)}
+.evid{display:flex;flex-direction:column;gap:10px;list-style:none;margin:26px 0 0;padding:0}
+.evid .step{padding:11px 22px}
+.evid b{color:var(--indigo)}
+.fill{flex:1 1 auto;min-height:0}
+
+/* slide 11: the checklist */
+.check{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:50px;margin-top:30px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:24px}
+.q{display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:center;padding:28px 30px;border:2px solid var(--indigo-20);border-radius:var(--r-md);transition:background .2s,border-color .2s}
+.q h3{margin:0;font-size:30px;line-height:1.3;font-weight:600;color:var(--indigo)}
+.q p{margin:4px 0 0;font-size:24px;line-height:1.4;color:var(--ink-80)}
+.q[data-a="yes"]{background:var(--slate-20);border-color:var(--indigo)}
+.q[data-a="no"]{border-color:var(--ink-80)}
+.yn{display:flex;gap:10px}
+.yn button{min-width:96px;padding:14px 18px;border-radius:var(--r-pill);border:2px solid var(--indigo);background:var(--white);color:var(--indigo);font-size:24px;line-height:1.2;font-weight:600;cursor:pointer}
+.yn button:hover{background:var(--slate-20)}
+.yn button[aria-pressed="true"]{background:var(--indigo);color:var(--white)}
+.verdict{background:var(--ink);color:var(--white);border-radius:var(--r-card);padding:32px 38px;min-height:480px;display:flex;flex-direction:column;gap:14px}
+.verdict h3{margin:0;font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-50)}
+html[lang="ar"] .verdict h3{letter-spacing:0;font-size:24px}
+.score{font-family:var(--sans);font-size:104px;line-height:1.05;font-weight:600;color:var(--pink);background:var(--g-pinkpurple);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.verdict p{margin:0;font-size:32px;line-height:1.4;font-weight:500}
+
+/* slide 12: take home */
+.s-end .stage{color:var(--white)}
+.s-end .title{color:var(--white)}
+.takes{display:flex;flex-direction:column;gap:18px;list-style:none;margin:34px 0 0;padding:0;max-width:1400px}
+.take{display:grid;grid-template-columns:72px 1fr;gap:26px;align-items:center;padding:18px 28px;border-radius:var(--r-card);background:rgba(255,255,255,.06);border:2px solid rgba(237,184,255,.25);font-size:32px;line-height:1.38;color:var(--slate-20);transition:background .25s,border-color .25s,color .25s}
+.take .n{width:72px;height:72px;font-size:36px;background:var(--g-pinkpurple);color:var(--ink)}
+.take.is-on{color:var(--white);border-color:rgba(237,184,255,.6)}
+.take.is-now{background:rgba(128,113,236,.3);border-color:var(--pink)}
+.endq{position:absolute;inset-inline-end:100px;bottom:56px;text-align:end}
+.endq .display{font-size:170px;margin:0}
+html[lang="ar"] .endq .display{font-size:120px}
+.endq p:last-child{margin:0;font-size:30px;color:var(--slate-50)}
+
+@media (prefers-reduced-motion:reduce){
+  .is-cur .loop .p{animation:none}
+  .step,.rung,.take,.facts,.q,.tog,.btn{transition:none}
+}
+
+/* -- slide 4: the paper's Figure 1, big; the real prompt and answer beside it. A frame marks the part that the current step explains. -- */
+.tcw{flex:1 1 auto;min-height:0;display:flex;align-items:flex-start;gap:18px;margin-top:26px;padding:18px;border-radius:var(--r-card);background:var(--ink);box-shadow:0 34px 70px -34px rgba(48,21,126,.6)}
+.fig{position:relative;flex:none;width:1150px;height:654px;border-radius:var(--r-md);overflow:hidden;background:#fff}
+.fig img{display:block;width:1150px;height:654px}
+.mk{position:absolute;border:5px solid var(--hot);border-radius:14px;box-shadow:0 0 0 4000px rgba(15,8,35,.28);opacity:0;transition:opacity .25s}
+.mk.is-now{opacity:1}
+.mk[data-step="2"]{box-shadow:none}
+.io{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:14px}
+.code{border-radius:var(--r-md);background:#160d33;border:2px solid rgba(192,184,246,.3);padding:8px 12px 10px;color:var(--white);opacity:.55;transition:opacity .25s,border-color .25s}
+.code.is-on{opacity:1}
+.code.is-now{border-color:var(--pink)}
+.code h4{margin:0 0 2px;font-size:22px;line-height:1.3;font-weight:600;color:var(--slate-50)}
+.code pre{margin:0;font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;font-size:22px;line-height:1.25;color:var(--white);white-space:pre;text-align:left}
+
+/* -- slide 5: food collected in the ant study. Bars from 0; the thin line is ±1 standard deviation. Colours checked with the dataviz validator. -- */
+.cols.res{grid-template-columns:820px minmax(0,1fr);gap:64px}
+.cols.res .story{gap:14px}
+.chart{display:flex;flex-direction:column;gap:14px}
+.chart h3{margin:0;font-size:26px;line-height:1.3;font-weight:600;color:var(--indigo)}
+.plot{position:relative;height:420px;margin-inline-start:70px;margin-bottom:76px;border-bottom:2px solid var(--indigo-50)}
+.tick{position:absolute;inset-inline-start:-70px;bottom:calc(var(--y) / 120 * 100%);width:56px;transform:translateY(50%);text-align:end;font-family:var(--sans);font-size:22px;line-height:1;color:var(--ink-80)}
+.tick::after{content:"";position:absolute;inset-inline-start:70px;top:50%;width:750px;border-top:1px solid var(--indigo-20)}
+.rbars{position:absolute;inset:0;display:flex;justify-content:space-around}
+.rb{position:relative;z-index:1;width:200px;display:flex;justify-content:center;opacity:.22;transition:opacity .3s}
+.rb.is-on{opacity:1}
+.r1{--c:#8071ec}.r2{--c:#0babff}
+.rb .col{position:relative;width:120px;height:100%}
+.rb .col::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--v) / 120 * 100%);border-radius:4px 4px 0 0;background:var(--c)}
+.wh{position:absolute;left:50%;width:3px;margin-left:-1.5px;bottom:calc((var(--v) - var(--sd)) / 120 * 100%);height:calc(var(--sd) * 2 / 120 * 100%);background:var(--ink)}
+.wh::before,.wh::after{content:"";position:absolute;left:-11px;width:25px;height:3px;background:var(--ink)}
+.wh::before{top:0}.wh::after{bottom:0}
+.val{position:absolute;direction:ltr;unicode-bidi:isolate;left:50%;bottom:calc((var(--v) + var(--sd)) / 120 * 100% + 8px);transform:translateX(-50%);font-family:var(--sans);font-size:30px;line-height:1.2;font-weight:600;color:var(--ink);white-space:nowrap}
+.nm{position:absolute;top:100%;left:0;right:0;margin-top:10px;text-align:center;font-size:22px;line-height:1.3;color:var(--ink-80)}
+.chart .cap{margin:0;font-size:22px;line-height:1.4;color:var(--ink-80)}
+@media (prefers-reduced-motion:reduce){.mk,.code,.rb{transition:none}}
+
+/* == chrome == */
+.bar{flex:0 0 auto;min-height:52px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0b061a;color:var(--white);border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1}
+.bar button{display:inline-grid;place-items:center;height:36px;min-width:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--white);font-size:14px;font-weight:600;cursor:pointer}
+.bar button:hover{background:rgba(255,255,255,.2)}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button[hidden]{display:none}
+.bar .nav{display:inline-flex;align-items:center;gap:8px}
+.bar .count{min-width:58px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .pips{display:flex;gap:6px;margin:0 8px}
+.bar .pip{width:24px;min-width:0;height:10px;padding:0;border-radius:5px;border:0;background:rgba(255,255,255,.28)}
+.bar .pip[aria-current="true"]{background:var(--blue)}
+.bar .sp{flex:1 1 auto}
+.bar .timer{font-variant-numeric:tabular-nums;min-width:66px}
+.bar .timer.on{background:var(--slate);border-color:var(--slate)}
+.bar .timer.over{background:#c2255c;border-color:#c2255c}
+.bar #bLang{min-width:74px;font-family:var(--sans),var(--arabic)}
+.help{position:fixed;bottom:62px;right:12px;z-index:5;max-width:min(92vw,520px);padding:12px 16px;border-radius:12px;background:var(--white);color:var(--ink);font-size:14px;line-height:1.6;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+@media (max-width:760px){.bar .pips{display:none}}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:var(--white)}
+  body{display:block}
+  .bar,.help{display:none !important}
+  .deck{display:block;overflow:visible}
+  .slide{width:1920px;height:1080px;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stage{left:0;top:0;margin:0;transform:none}
+}
+
+</style>
+</head>
+<body>
+<main class="deck" id="deck" dir="ltr" tabindex="-1">
+
+<!-- 1. Title -->
+<section class="slide dark s-title" id="s1" data-n="1">
+ <div class="stage">
+  <canvas id="cv-title" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div class="tx">
+   <p class="kicker" data-t="s1.kicker">Seminar · 15 minutes</p>
+   <h1 class="display" data-t="s1.title">Agents with Swarm Intelligence</h1>
+   <p class="lead" data-t="s1.sub">Many simple AI agents. Self-organised. Real problems in society.</p>
+  </div>
+  <p class="hint" data-t="s1.hint">Press → or Space to go on</p>
+ </div>
+</section>
+
+<!-- 2. A swarm in one minute -->
+<section class="slide" id="s2" data-n="2">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s2.kicker">The idea</p></div>
+  <h2 class="title" data-t="s2.title">A swarm in one minute</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="props">
+     <div class="prop"><span class="n">1</span><div><h3 data-t="s2.p1.h">Simple rules</h3></div></div>
+     <div class="prop"><span class="n">2</span><div><h3 data-t="s2.p2.h">Neighbours only</h3></div></div>
+     <div class="prop"><span class="n">3</span><div><h3 data-t="s2.p3.h">Self-organised</h3></div></div>
+    </div>
+    <p class="say" data-t="s2.result">The result is a group that acts like one smart body.</p>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s2.demo.h">Each bird follows only three rules. Switch one off.</h3><button class="btn" id="f-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-flock" width="856" height="400" role="img" data-t-label="s2.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <button class="tog" id="f-coh" type="button" aria-pressed="true"><span data-t="s2.r1">Stay close</span></button>
+     <button class="tog" id="f-sep" type="button" aria-pressed="true"><span data-t="s2.r2">Keep a distance</span></button>
+     <button class="tog" id="f-ali" type="button" aria-pressed="true"><span data-t="s2.r3">Fly the same way</span></button>
+    </div>
+    <div class="lg"><span class="meters"><span><span data-t="s2.meter">Order in the group:</span><b id="f-order">0%</b></span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s2.eng">This is the <i>boids</i> model (Reynolds, 1987): three local rules and no global state.</span></p></div>
+ </div>
+</section>
+
+<!-- 3. From ants to AI agents -->
+<section class="slide" id="s3" data-n="3" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s3.kicker">The new part</p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a">Lab experiment</span></span></div></div>
+  <h2 class="title" data-t="s3.title">From ants to AI agents</h2>
+  <div class="cols">
+   <div class="story">
+    <ol class="steps">
+     <li class="step" data-step="1"><h3 data-t="s3.st1.h">What is an AI agent?</h3></li>
+     <li class="step" data-step="2"><h3 data-t="s3.st3.h">What is the brain of each agent?</h3></li>
+     <li class="step" data-step="3"><h3 data-t="s3.st2.h">What changes in a swarm?</h3></li>
+     <li class="step" data-step="4"><h3 data-t="s3.st4.h">Does it work in the lab?</h3></li>
+    </ol>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s3.demo.h">One agent sees only this small circle.</h3><button class="btn" id="v-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-view" width="856" height="400" role="img" data-t-label="s3.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="loop"><span class="p p1" data-t="s3.sense">Sense</span><span class="ar" aria-hidden="true"></span><span class="p p2" data-t="s3.decide">Decide</span><span class="ar" aria-hidden="true"></span><span class="p p3" data-t="s3.act">Act</span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s3.eng">Three kinds of brain: fixed rules, a trained policy (reinforcement learning), or an LLM prompt.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s3.src">Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 4. Inside the ant study: the paper's Figure 1 (toolchain loop). No list of points: the speaker explains each box. -->
+<section class="slide" id="s4" data-n="4" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s4.kicker">Inside the study</p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a">Lab experiment</span></span></div></div>
+  <h2 class="title" data-t="s4.title">How one AI ant thinks, step by step</h2>
+  <div class="tcw">
+    <!-- The paper's Figure 1, without the numbered notes inside the boxes. A frame marks the part of the figure that the current click step explains. -->
+    <div class="fig" dir="ltr">
+     <img src="data:image/png;base64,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" width="1225" height="697" role="img" data-t-label="s4.fig">
+     <span class="mk" data-step="1" style="left:6.6%;top:18.9%;width:34.8%;height:19.7%"></span>
+     <span class="mk" data-step="2" style="left:41.6%;top:4.9%;width:17.3%;height:94.4%"></span>
+     <span class="mk" data-step="2" style="left:60.1%;top:34.9%;width:36.5%;height:19.7%"></span>
+     <span class="mk" data-step="3" style="left:6.6%;top:47.6%;width:34.8%;height:47.5%"></span>
+     <span class="mk" data-step="4" style="left:1.3%;top:4.9%;width:41.4%;height:94.4%"></span>
+    </div>
+    <div class="io">
+     <div class="code" data-step="1"><h4 data-t="s4.in">What the ant is told</h4><pre dir="ltr">Highest Pheromone Concentration: None
+Nest Presence: True
+Stronger Nest Scent: Front
+Food Concentration at your location: 0
+Carrying Food Status: False</pre></div>
+     <div class="code" data-step="3"><h4 data-t="s4.out">What GPT-4o answers</h4><pre dir="ltr">{"move-forward": True,
+ "rotate": "none",
+ "pick-up-food": False,
+ "drop-pheromone": False,
+ "drop-food": False}</pre></div>
+    </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s4.eng">One stateless chat.completions call per ant per step: temperature 0, an answer under 45 tokens, read as a Python dictionary.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s4.src">Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 5. What the ant study found: food collected by rule ants and GPT-4o ants (numbers from the paper) -->
+<section class="slide" id="s5" data-n="5" data-steps="2">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s5.kicker">What the study found</p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a">Lab experiment</span></span></div></div>
+  <h2 class="title" data-t="s5.title">GPT-4o ants did about as well as the original rules</h2>
+  <div class="cols res">
+   <div class="chart">
+    <h3 data-t="s5.ch.h">Food brought back to the nest in 1000 steps (average of 5 runs)</h3>
+    <div class="plot">
+     <span class="tick" style="--y:0">0</span><span class="tick" style="--y:50">50</span><span class="tick" style="--y:100">100</span>
+     <div class="rbars">
+      <div class="rb r1" data-step="1" data-v="85" data-sd="20" style="--v:85;--sd:20"><span class="col"><i class="wh"></i><b class="val">≈85</b></span><span class="nm" data-t="s5.b1">Original rules (NetLogo)</span></div>
+      <div class="rb r2" data-step="2" data-v="85" data-sd="7" style="--v:85;--sd:7"><span class="col"><i class="wh"></i><b class="val">≈85</b></span><span class="nm" data-t="s5.b2">GPT-4o ants</span></div>
+     </div>
+    </div>
+    <p class="cap" data-t="s5.ch.note">The thin line shows how much the result changed between runs (one standard deviation up and down).</p>
+   </div>
+   <div class="story">
+    <div class="blk"><h3 data-t="s5.f1.h">The test</h3><p data-t="s5.f1.t">10 ants, 3 food sources, 1000 steps, 5 runs. Same world; only the brain of the ant changes.</p></div>
+    <div class="blk hl"><h3 data-t="s5.f2.h">Same food, more stable</h3><p data-t="s5.f2.t">GPT-4o ants brought back about 85 units, like the rules, and changed less between runs (±7, not ±20).</p></div>
+    <p class="ask" data-t="s5.q">But a lab is not society. What happens with real problems?</p>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s5.eng">Units are pieces of food at the nest. NetLogo about 85 (sd about 20), GPT-4o about 85 (sd about 7).</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s5.src">Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 6. Problem 1: road crashes -->
+<section class="slide" id="s6" data-n="6">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s6.kicker">Problem 1 · Roads</p><div class="badges"><span class="badge" data-lv="4"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.4">Deployed in real life</span></span></div></div>
+  <h2 class="title" data-t="s6.title">67 AI agents manage a real highway</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s6.a.t">Traffic suddenly slows down. Drivers brake hard. Hard braking causes crashes.</p></div>
+    <div class="blk"><h3 data-t="h.agents">What the agents do</h3><p data-t="s6.b.t">Highway I-24 near Nashville, USA, has 67 speed-limit signs on 17 miles of road. Each sign is one AI agent. It looks at the traffic near it and sets the speed limit.</p></div>
+    <div class="blk hl"><h3 data-t="h.result">The result</h3><p><span class="num" data-t="s6.c.num">−26%</span></p><p data-t="s6.c.t">crash rate, in the first data from the authors. The agents made about 35 million decisions in six months.</p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s6.demo.h">Each sign is one agent. Switch the agents on.</h3><button class="btn" id="r-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-road" width="856" height="400" role="img" data-t-label="s6.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <button class="tog" id="r-agents" type="button" aria-pressed="false"><span data-t="s6.tog">AI agents</span></button>
+     <span class="meters"><span><span data-t="s6.m1">Hard brakes per minute:</span><b id="r-hard">0</b></span><span><span data-t="s6.m2">Average speed:</span><b id="r-speed">0</b></span></span>
+    </div>
+    <div class="lg"><span><i class="sq" style="background:#edb8ff"></i><span data-t="s6.lg2">sign = agent</span></span><span><i style="background:#ff6b9d"></i><span data-t="s6.lg3">hard brake</span></span><span><i class="sq" style="background:rgba(255,107,157,.45)"></i><span data-t="s6.lg1">slow zone</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s6.eng">Multi-agent reinforcement learning (MARL). Each agent sees local sensors and the action of its neighbour. Safety rules can override it.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s6.src">Zhang et al., arXiv:2503.01017 (2025), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 7. Problem 2: finding lost people -->
+<section class="slide" id="s7" data-n="7">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s7.kicker">Problem 2 · Rescue</p><div class="badges"><span class="badge" data-lv="3"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.3a">Field test</span></span><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2">Simulation</span></span></div></div>
+  <h2 class="title" data-t="s7.title">A drone swarm searches under the trees</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s7.a.t">A person is lost in a forest. From the air, the trees hide the ground. Every minute counts.</p></div>
+    <div class="blk"><h3 data-t="h.agents">What the agents do</h3><p data-t="s7.b.t">Six real drones flew as one swarm. In a thick forest they looked for two hidden people with heat cameras. They found both.</p></div>
+    <div class="blk hl"><h3 data-t="h.result">The result</h3>
+     <div class="tiles">
+      <div class="tile"><span class="num" data-t="s7.c.n1">93.2%</span><p data-t="s7.c.t1">of the alarms were real targets</p></div>
+      <div class="tile"><span class="num" data-t="s7.c.n2">95.9%</span><p data-t="s7.c.t2">of the real targets were found</p></div>
+     </div>
+     <p class="cap" data-t="s7.c.cap">Average of three field tests.</p>
+    </div>
+    <p class="also" data-t="s7.d"><b>Second study (2026):</b> a <b>simulated</b> swarm of 3 drones found the person 641 seconds faster than real ground teams. That is about 9 minutes instead of 20.</p>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s7.demo.h">Find the hidden person. Compare one drone with six.</h3><button class="btn" id="d-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-search" width="856" height="400" role="img" data-t-label="s7.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <button class="tog" id="d-one" type="button" aria-pressed="false"><span data-t="s7.one">One drone</span></button>
+     <button class="tog" id="d-six" type="button" aria-pressed="true"><span data-t="s7.six">Six drones</span></button>
+     <button class="btn" id="d-new" type="button"><span data-t="s7.new">New search</span></button>
+     <span class="meters"><span><span class="st" id="d-state"></span><b id="d-time">0</b></span></span>
+    </div>
+    <div class="lg"><span><i style="background:#ff6b9d"></i><span data-t="s7.lg1">hidden person</span></span><span><i style="background:#ffffff"></i><span data-t="s7.lg2">drone</span></span><span><i class="sq" style="background:rgba(133,213,255,.35)"></i><span data-t="s7.lg3">area already searched</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s7.eng">Study 1: an adapted particle swarm optimization (PSO) steers the drones. Study 2: three UAV agents trained with multi-agent reinforcement learning.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s7.src">Nathan et al., arXiv:2407.10754 (2024), preprint · Bialas et al., Drones 10(2):79 (2026).</span></p></div>
+ </div>
+</section>
+
+<!-- 8. Problem 3: epidemics -->
+<section class="slide" id="s8" data-n="8">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s8.kicker">Problem 3 · Health</p><div class="badges"><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2">Simulation</span></span></div></div>
+  <h2 class="title" data-t="s8.title">8.4 million agents stand for New York City</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s8.a.t">In an epidemic, leaders must decide fast. Close offices? Ask people to stay home? They cannot test a decision on real people first.</p></div>
+    <div class="blk"><h3 data-t="h.agents">What the agents do</h3><p data-t="s8.b.t">Researchers built a copy of New York City in a computer, with 8.4 million agents. That is about one agent for each person. A language model helps the agents act like people: go to work or stay home?</p></div>
+    <div class="blk hl"><h3 data-t="h.result">The result</h3><p><span class="num" data-t="s8.c.num">8.4 million</span></p><p data-t="s8.c.t">agents in one simulation of COVID-19. The model was fitted to real data on cases and unemployment.</p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s8.demo.h">How many people stay home? Move the slider.</h3><button class="btn" id="e-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-epi" width="856" height="400" role="img" data-t-label="s8.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <span class="rng"><label for="e-home" data-t="s8.slider">People who stay home:</label><input type="range" id="e-home" min="0" max="80" step="10" value="0"><output id="e-home-out" for="e-home">0%</output></span>
+     <button class="btn" id="e-restart" type="button"><span data-t="ui.restart">Restart</span></button>
+    </div>
+    <div class="meters"><span><span data-t="s8.m1">Most sick at the same time:</span><b id="e-peak">0</b></span><span><span data-t="s8.m2">Infected in total:</span><b id="e-total">0</b></span></div>
+    <div class="lg"><span><i style="background:#85d5ff"></i><span data-t="s8.lg1">healthy</span></span><span><i style="background:#ff6b9d"></i><span data-t="s8.lg2">sick</span></span><span><i style="background:#7a70b8"></i><span data-t="s8.lg3">recovered</span></span><span><i class="sq" style="background:transparent;border:2px dashed #c0b8f6"></i><span data-t="s8.lg4">previous run</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s8.eng">Trick: <i>LLM archetypes</i>. Agents with the same profile share one LLM answer, so about 400 queries are enough for one decision of all 8.4 million agents.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s8.src">Chopra et al., arXiv:2409.10568 (2024), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 9. Problem 4: fake news -->
+<section class="slide" id="s9" data-n="9">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s9.kicker">Problem 4 · Information</p><div class="badges"><span class="badge" data-lv="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.2">Simulation</span></span><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1b">Expert warning</span></span></div></div>
+  <h2 class="title" data-t="s9.title">A swarm can fake a crowd</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s9.a.t">People trust what many others seem to believe. When many accounts say the same thing, it starts to look true.</p></div>
+    <div class="blk"><h3 data-t="s9.b.h">What researchers built</h3><p data-t="s9.b.t">OASIS is a copy of social media with up to 1 million AI users. In it, researchers reproduced how news spreads, how groups move apart and how people follow the herd.</p></div>
+    <div class="blk hl"><h3 data-t="s9.c.h">The warning</h3><p data-t="s9.c.t">January 2026, journal <i>Science</i>: 22 researchers warn that swarms of AI agents can coordinate by themselves, enter communities and create a false majority.</p></div>
+    <p class="plain" data-t="s9.d">This is a warning from experts. It is not a measured attack.</p>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s9.demo.h">A rumour starts with 3 people. Add a swarm of fake accounts.</h3><button class="btn" id="u-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-rumour" width="856" height="400" role="img" data-t-label="s9.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <button class="tog" id="u-bots" type="button" aria-pressed="false"><span data-t="s9.tog">Fake accounts</span></button>
+     <button class="btn" id="u-restart" type="button"><span data-t="ui.restart">Restart</span></button>
+     <span class="meters"><span><span data-t="s9.m1">Real people who believe it:</span><b id="u-share">0%</b></span></span>
+    </div>
+    <p class="rule" data-t="s9.rule">Rule for each person: I believe it when enough of my contacts say it.</p>
+    <div class="lg"><span><i style="background:#160d33;border:3px solid #85d5ff"></i><span data-t="s9.lg1">does not believe it</span></span><span><i style="background:#edb8ff"></i><span data-t="s9.lg2">believes it</span></span><span><i class="sq" style="background:#ff6b9d"></i><span data-t="s9.lg3">fake account</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s9.eng">OASIS models platforms such as X and Reddit, and every user is an LLM agent. The Science paper asks for practical controls, not voluntary promises.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s9.src">Yang et al., arXiv:2411.11581 (2024) · Schroeder et al., Science, 22 Jan 2026, doi:10.1126/science.adz1697.</span></p></div>
+ </div>
+</section>
+
+<!-- 10. Problem 5: when AI agents form a crowd -->
+<section class="slide" id="s10" data-n="10">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s10.kicker">Problem 5 · A society of AI agents</p><div class="badges"><span class="badge" data-lv="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.1a">Lab experiment</span></span><span class="badge" data-lv="3"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ev.3b">Real data</span></span></div></div>
+  <h2 class="title" data-t="s10.title">AI agents create their own norms</h2>
+  <div class="cols">
+   <div class="story">
+    <div class="blk"><h3 data-t="h.problem">The problem</h3><p data-t="s10.a.t">Soon, many AI agents will talk to each other, in companies and online. What does a crowd of AI agents do?</p></div>
+    <div class="blk"><h3 data-t="s10.b.h">What the experiment found</h3><p data-t="s10.b.t">Groups of 24 AI agents agreed on shared rules by themselves. The group became biased, even when no single agent was biased. A committed group could flip everyone. With one model, in a larger group of 48, a single agent was enough (2%). Another model needed 67% of the group.</p></div>
+    <div class="blk hl"><h3 data-t="s10.c.h">In real life</h3><p><span class="num" data-t="s10.c.num">≈185,000</span></p><p data-t="s10.c.t">AI agents were active on Moltbook, a social network only for AI agents. Their crowd showed many of the same patterns as human communities.</p></div>
+   </div>
+   <div class="demo">
+    <div class="dh"><h3 data-t="s10.demo.h">24 agents share one norm. Add agents that never change.</h3><button class="btn" id="n-play" type="button"><span></span></button></div>
+    <div class="cvw"><canvas id="cv-norms" width="856" height="400" role="img" data-t-label="s10.alt"></canvas><span class="il" data-t="ui.illus">Illustration, not study data.</span></div>
+    <div class="row">
+     <span class="rng"><label for="n-com" data-t="s10.slider">Agents that never change:</label><input type="range" id="n-com" min="0" max="12" step="1" value="0"><output id="n-com-out" for="n-com">0</output></span>
+     <button class="btn" id="n-restart" type="button"><span data-t="ui.restart">Restart</span></button>
+    </div>
+    <div class="meters"><span><span data-t="s10.m1">Agents that use the new norm:</span><b id="n-share">0%</b></span><span class="st" id="n-state"></span></div>
+    <div class="lg"><span><i style="background:#8071ec"></i><span data-t="s10.lg1">old norm</span></span><span><i style="background:#0babff"></i><span data-t="s10.lg2">new norm</span></span><span><i style="background:#0babff;border:3px solid #ffffff"></i><span data-t="s10.lg3">never changes</span></span></div>
+   </div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s10.eng">Method: the naming game. Two random agents meet and each picks a name. They get a reward when the names match. Memory: the last 5 meetings.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s10.src">Ashery et al., Science Advances 11(20), 2025 · De Marzo et al., arXiv:2602.09270 (2026), preprint.</span></p></div>
+ </div>
+</section>
+
+<!-- 11. How strong is the evidence? -->
+<section class="slide" id="s11" data-n="11" data-steps="5">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s11.kicker">Honest check</p></div>
+  <h2 class="title" data-t="s11.title">How strong is the evidence?</h2>
+  <div class="cols lad">
+   <div class="rungs">
+    <div class="rung" data-lv="4" data-step="1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3><span data-t="s11.l4.h">Deployed in real life</span><small data-t="s11.strong">strongest</small></h3><p data-t="s11.l4.t">The highway: 67 agents on I-24.</p></div></div>
+    <div class="rung" data-lv="3" data-step="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3><span data-t="s11.l3.h">Real test or real data</span></h3><p data-t="s11.l3.t">Six real drones in a forest. 185,000 agents on Moltbook. Groups of 25 people with AI agents.</p></div></div>
+    <div class="rung" data-lv="2" data-step="3"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3><span data-t="s11.l2.h">Simulation</span></h3><p data-t="s11.l2.t">8.4 million agents for New York. 1 million simulated users. A rescue swarm of 3 drones.</p></div></div>
+    <div class="rung" data-lv="1" data-step="4"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3><span data-t="s11.l1.h">Lab experiment or expert warning</span><small data-t="s11.weak">weakest</small></h3><p data-t="s11.l1.t">24 AI agents and their norms. The Science warning on AI swarms.</p></div></div>
+   </div>
+   <div class="facts" data-step="5"><h3 data-t="s11.f.h">Three honest facts</h3><ol><li><span data-t="s11.f1">Only one study shows a real deployment: the highway. We found none in hospitals, farming or water networks.</span></li><li><span data-t="s11.f2">Several studies are preprints. Other scientists have not reviewed them yet.</span></li><li><span data-t="s11.f3">Every number comes from the authors themselves. We found no independent repeat.</span></li></ol></div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s11.eng">Before you trust a number, ask two things. Is it a deployment, a field test or a simulation? And who measured it?</span></p></div>
+ </div>
+</section>
+
+<!-- 12. The best swarms are mixed -->
+<section class="slide" id="s12" data-n="12" data-steps="4">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s12.kicker">What works</p></div>
+  <h2 class="title" data-t="s12.title">The best swarms are mixed</h2>
+  <div class="mix">
+   <div class="mixc m1"><h3 data-t="s12.c1.h">Rules</h3><p data-t="s12.c1.t">Safe and easy to check.</p></div>
+   <span class="plus" aria-hidden="true">+</span>
+   <div class="mixc m2"><h3 data-t="s12.c2.h">AI agents</h3><p data-t="s12.c2.t">Flexible in new situations.</p></div>
+   <span class="plus" aria-hidden="true">+</span>
+   <div class="mixc m3"><h3 data-t="s12.c3.h">People</h3><p data-t="s12.c3.t">Judgement and responsibility.</p></div>
+  </div>
+  <ul class="evid">
+   <li class="step" data-step="1"><span data-t="s12.e1"><b>Highway:</b> the agents decide, and safety rules can override them.</span></li>
+   <li class="step" data-step="2"><span data-t="s12.e2"><b>Forest:</b> a human pilot led the swarm to the area, and a person confirmed what it found.</span></li>
+   <li class="step" data-step="3"><span data-t="s12.e3"><b>Lab ants:</b> a colony of half rule ants and half GPT-4o ants collected the most food.</span></li>
+   <li class="step" data-step="4"><span data-t="s12.e4"><b>People and AI:</b> groups of 25 people, connected by AI agents, did better than 72% of the people who answered alone. It was a small study about a sports game.</span></li>
+  </ul>
+  <div class="fill"></div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s12.eng">Pattern: put rule-based guards around a learned policy, and keep a human owner.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s12.src">Zhang et al. 2025 · Nathan et al. 2024 · Jimenez-Romero et al. 2025 · Rosenberg et al., IEEE UEMCON 2024, arXiv:2410.03690.</span></p></div>
+ </div>
+</section>
+
+<!-- 13. Three questions -->
+<section class="slide" id="s13" data-n="13">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s13.kicker">Your checklist</p></div>
+  <h2 class="title" data-t="s13.title">Three questions before you use a swarm</h2>
+  <div class="check">
+   <div class="qs">
+    <div class="q" id="q1"><span class="n">1</span><div><h3 data-t="s13.q1">Can the job be split into many small, local jobs?</h3><p data-t="s13.q1.ex">Highway: yes. One sign for each part of the road.</p></div><div class="yn"><button type="button" id="q1-yes" data-q="1" data-v="yes" aria-pressed="false"><span data-t="ui.yes">Yes</span></button><button type="button" id="q1-no" data-q="1" data-v="no" aria-pressed="false"><span data-t="ui.no">No</span></button></div></div>
+    <div class="q" id="q2"><span class="n">2</span><div><h3 data-t="s13.q2">Can you measure success with a number?</h3><p data-t="s13.q2.ex">For example: crashes, minutes, people found.</p></div><div class="yn"><button type="button" id="q2-yes" data-q="2" data-v="yes" aria-pressed="false"><span data-t="ui.yes">Yes</span></button><button type="button" id="q2-no" data-q="2" data-v="no" aria-pressed="false"><span data-t="ui.no">No</span></button></div></div>
+    <div class="q" id="q3"><span class="n">3</span><div><h3 data-t="s13.q3">Is a person responsible, and can a safety rule stop the agents?</h3><p data-t="s13.q3.ex">Highway: yes. Safety rules can override the agents.</p></div><div class="yn"><button type="button" id="q3-yes" data-q="3" data-v="yes" aria-pressed="false"><span data-t="ui.yes">Yes</span></button><button type="button" id="q3-no" data-q="3" data-v="no" aria-pressed="false"><span data-t="ui.no">No</span></button></div></div>
+   </div>
+   <div class="verdict"><h3 data-t="s13.v.h">Result</h3><div class="score" id="v-score" dir="ltr">0 / 3</div><p id="v-text" aria-live="polite"></p></div>
+  </div>
+  <div class="foot"><p><b data-t="ui.eng">For engineers:</b> <span data-t="s13.eng">Cost check: multi-agent systems typically use 3–10× more tokens (Anthropic, 2026). In a Google Research test, a team of agents with a coordinator scored 80.9% better than one agent on a parallel task, and agent teams scored 39–70% worse on a step-by-step task.</span></p><p><b data-t="ui.src">Source:</b> <span class="ltr" dir="ltr" data-t="s13.src">Anthropic, Claude blog, 23 Jan 2026 · Kim and Liu, Google Research blog, 28 Jan 2026.</span></p></div>
+ </div>
+</section>
+
+<!-- 14. Three things to remember -->
+<section class="slide dark s-end" id="s14" data-n="14" data-steps="3">
+ <div class="stage">
+  <div class="top"><p class="kicker" data-t="s14.kicker">Take home</p></div>
+  <h2 class="title" data-t="s14.title">Three things to remember</h2>
+  <ol class="takes">
+   <li class="take" data-step="1"><span class="n">1</span><span data-t="s14.t1">A swarm is many simple agents. They see neighbours only and organise themselves.</span></li>
+   <li class="take" data-step="2"><span class="n">2</span><span data-t="s14.t2">Swarms of AI agents already work on real problems: roads, rescue, epidemics. So far, only one is a real deployment.</span></li>
+   <li class="take" data-step="3"><span class="n">3</span><span data-t="s14.t3">The best swarms are mixed: rules, AI agents and people. Ask the three questions first.</span></li>
+  </ol>
+  <div class="endq"><p class="display" data-t="s14.q">Questions?</p><p data-t="s14.thanks">Thank you</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer class="bar" id="bar" dir="ltr">
+ <span class="nav" dir="ltr">
+  <button type="button" id="bPrev" data-t-label="ui.prev"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="count" id="count">1 / 14</span>
+  <button type="button" id="bNext" data-t-label="ui.next"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </span>
+ <span class="pips" id="pips" dir="ltr"></span>
+ <span class="sp"></span>
+ <button type="button" class="timer" id="bTimer" data-t-label="ui.timer">00:00</button>
+ <button type="button" id="bReset" data-t-label="ui.reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button type="button" id="bLang" data-t-label="ui.lang.label"><span data-t="ui.lang">عربي</span></button>
+ <button type="button" id="bFull" data-t-label="ui.full"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button type="button" id="bHelp" data-t-label="ui.help" aria-expanded="false" aria-controls="help">?</button>
+</footer>
+<div class="help" id="help" hidden><span data-t="ui.helptext"><b>→</b> or <b>Space</b>: next &nbsp;·&nbsp; <b>←</b>: back &nbsp;·&nbsp; <b>L</b>: language &nbsp;·&nbsp; <b>F</b>: full screen &nbsp;·&nbsp; <b>T</b>: timer</span></div>
+
+<script>
+/* Simulation cores for the seminar demos.
+   Pure logic: no DOM and no timers. The page and test_sims.mjs both use this file.
+   Every model here is a simple illustration. None of them reproduces the data of a study. */
+(function (root) {
+  'use strict';
+
+  // Small random generator with a seed, so a run can be repeated.
+  function rng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) {
+    var u = 1 - r(), v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  /* ---------- 1. Flock (slide 2): three local rules, no leader ---------- */
+
+  var FLOCK = { R: 90, SEP: 22, SPEED: 2.5, TURN: 0.13, NOISE: 0.38, COH: 0.35, SEPW: 1.8 };
+
+  function flockInit(o) {
+    o = o || {};
+    var r = rng(o.seed || 7), n = o.n || 70, w = o.w || 856, h = o.h || 420, b = [], i, a;
+    for (i = 0; i < n; i++) {
+      a = r() * Math.PI * 2;
+      b.push({ x: r() * w, y: r() * h, a: a, vx: Math.cos(a) * FLOCK.SPEED, vy: Math.sin(a) * FLOCK.SPEED });
+    }
+    return { w: w, h: h, b: b, r: r, rules: { coh: true, sep: true, ali: true } };
+  }
+
+  // Each bird has a heading. In every step it turns a little towards the direction that its rules give.
+  function flockStep(s) {
+    var b = s.b, n = b.length, w = s.w, h = s.h, R2 = FLOCK.R * FLOCK.R, SEP = FLOCK.SEP, i, j, p, q;
+    var na = new Array(n);
+    for (i = 0; i < n; i++) {
+      p = b[i];
+      var cx = 0, cy = 0, hx = 0, hy = 0, sx = 0, sy = 0, c = 0;
+      for (j = 0; j < n; j++) {
+        if (j === i) continue;
+        q = b[j];
+        var dx = q.x - p.x, dy = q.y - p.y;
+        if (dx > w / 2) dx -= w; else if (dx < -w / 2) dx += w;
+        if (dy > h / 2) dy -= h; else if (dy < -h / 2) dy += h;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < R2) {                                  // a bird looks only at its neighbours
+          c++; cx += dx; cy += dy; hx += Math.cos(q.a); hy += Math.sin(q.a);
+          if (d2 < SEP * SEP && d2 > 1e-6) {
+            var d = Math.sqrt(d2);
+            sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP;
+          }
+        }
+      }
+      var Dx = 0, Dy = 0, m;
+      if (c) {
+        if (s.rules.ali) { m = Math.sqrt(hx * hx + hy * hy) || 1; Dx += hx / m; Dy += hy / m; }       // rule: fly the same way
+        if (s.rules.coh) {                                                                           // rule: stay close
+          m = Math.sqrt(cx * cx + cy * cy) / c;
+          if (m > 1e-6) { var k = FLOCK.COH * Math.min(1, m / 45); Dx += cx / c / m * k; Dy += cy / c / m * k; }
+        }
+        if (s.rules.sep) { Dx += sx * FLOCK.SEPW; Dy += sy * FLOCK.SEPW; }                           // rule: keep a distance
+      }
+      var ang = p.a;
+      if (Dx * Dx + Dy * Dy > 1e-9) {
+        var diff = Math.atan2(Dy, Dx) - ang;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        while (diff < -Math.PI) diff += 2 * Math.PI;
+        ang += diff > FLOCK.TURN ? FLOCK.TURN : (diff < -FLOCK.TURN ? -FLOCK.TURN : diff);
+      }
+      na[i] = ang + (s.r() - 0.5) * FLOCK.NOISE;        // every bird also turns a little by chance
+    }
+    for (i = 0; i < n; i++) {
+      p = b[i];
+      p.a = na[i]; p.vx = Math.cos(p.a) * FLOCK.SPEED; p.vy = Math.sin(p.a) * FLOCK.SPEED;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x += w; else if (p.x >= w) p.x -= w;
+      if (p.y < 0) p.y += h; else if (p.y >= h) p.y -= h;
+    }
+  }
+
+  // 1 = all birds fly in the same direction, 0 = no common direction.
+  function flockOrder(s) {
+    var x = 0, y = 0, i, p, sp;
+    for (i = 0; i < s.b.length; i++) {
+      p = s.b[i]; sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
+      x += p.vx / sp; y += p.vy / sp;
+    }
+    return Math.sqrt(x * x + y * y) / s.b.length;
+  }
+
+  // Slide 3: agent 0 and the circle it can see. The demo and the tests use these same settings.
+  // "Stay close" is off here: with it, the flock packs together and the circle holds most of the group,
+  // which hides the point of the slide (each agent sees only a small part).
+  var VIEW = { seed: 12, n: 44, w: 856, h: 400, warm: 160, coh: false };
+  function viewInit() {
+    var s = flockInit({ seed: VIEW.seed, n: VIEW.n, w: VIEW.w, h: VIEW.h }), i;
+    s.rules.coh = VIEW.coh;
+    for (i = 0; i < VIEW.warm; i++) flockStep(s);
+    return s;
+  }
+  // Share of the other agents inside the circle of agent 0. The world has no edges, so distances wrap.
+  function viewShare(s) {
+    var b = s.b, me = b[0], R2 = FLOCK.R * FLOCK.R, c = 0, k, dx, dy;
+    for (k = 1; k < b.length; k++) {
+      dx = b[k].x - me.x; dy = b[k].y - me.y;
+      if (dx > s.w / 2) dx -= s.w; else if (dx < -s.w / 2) dx += s.w;
+      if (dy > s.h / 2) dy -= s.h; else if (dy < -s.h / 2) dy += s.h;
+      if (dx * dx + dy * dy < R2) c++;
+    }
+    return c / (b.length - 1);
+  }
+
+  /* ---------- 2. Road (slide 6): speed-limit signs as agents on a 1000 m loop of road ---------- */
+
+  var ROAD = { L: 1000, NSIGN: 8, VMAX: 110 / 3.6, VZONE: 5, ZONE_A: 800, ZONE_B: 860, DT: 0.1, LEN: 5, HARD: 3.5 };
+  var R_A = 1.4, R_B = 2.0, R_T = 1.1, R_S0 = 2, R_LOOK = 55, R_BMAX = 8, R_STEP = 5, R_CHAIN = 6.5, R_JAM = 6, R_SLOW = 15, R_MIN = 30 / 3.6;
+
+  function roadInit(o) {
+    o = o || {};
+    var r = rng(o.seed || 3), n = o.n || 26, cars = [], lim = [], i;
+    for (i = 0; i < n; i++) cars.push({ x: (i * ROAD.L / n + r() * 6) % ROAD.L, v: 10 + r() * 4, a: 0, cool: false, flash: 0 });
+    for (i = 0; i < ROAD.NSIGN; i++) lim.push(ROAD.VMAX);
+    return { cars: cars, lim: lim, agents: !!o.agents, t: 0, tick: 0, hardTotal: 0, brakes: [], r: r };
+  }
+
+  // Each sign is one agent. It uses local facts only:
+  //  1. how many cars are in its own part of the road and in the next part, and how fast they drive;
+  //  2. the limit that its neighbour (the next sign down the road) shows.
+  // Many slow cars mean a jam. The agent then shows a limit a little above the speed of the jam,
+  // and each agent further back shows one step more. So drivers slow down in steps before they reach the jam.
+  function roadAgents(s) {
+    var P = ROAD, seg = P.L / P.NSIGN, sum = [], cnt = [], i, k;
+    for (i = 0; i < P.NSIGN; i++) { sum.push(0); cnt.push(0); }
+    for (i = 0; i < s.cars.length; i++) {
+      k = Math.floor(s.cars[i].x / seg) % P.NSIGN;
+      sum[k] += s.cars[i].v; cnt[k]++;
+    }
+    var z = Math.floor(P.ZONE_A / seg);                 // start with the agent at the slow zone, then go back up the road
+    for (k = 0; k < P.NSIGN; k++) {
+      i = (z - k + P.NSIGN) % P.NSIGN;
+      var nx = (i + 1) % P.NSIGN, target = P.VMAX;
+      if (cnt[nx] >= R_JAM && sum[nx] / cnt[nx] < R_SLOW) target = Math.min(target, sum[nx] / cnt[nx] + R_STEP);
+      if (cnt[i] >= R_JAM && sum[i] / cnt[i] < R_SLOW) target = Math.min(target, sum[i] / cnt[i] + R_STEP);
+      if (k > 0) target = Math.min(target, s.lim[nx] + R_CHAIN);
+      target = Math.max(R_MIN, Math.round(target * 3.6 / 10) * 10 / 3.6);
+      var cur = s.lim[i], st = 10 / 3.6;
+      s.lim[i] = target > cur ? Math.min(target, cur + st) : Math.max(target, cur - 2 * st);
+    }
+  }
+
+  function roadGap(s, i) {
+    var c = s.cars, g = c[(i + 1) % c.length].x - c[i].x;
+    if (g <= 0) g += ROAD.L;
+    return g - ROAD.LEN;
+  }
+
+  function roadStep(s) {
+    var P = ROAD, c = s.cars, n = c.length, dt = P.DT, seg = P.L / P.NSIGN, i, me, a;
+    s.tick++; s.t += dt;
+    if (s.tick % 10 === 0) {
+      if (s.agents) roadAgents(s);
+      else for (i = 0; i < P.NSIGN; i++) s.lim[i] = P.VMAX;
+    }
+    var acc = new Array(n);
+    for (i = 0; i < n; i++) {
+      me = c[i];
+      var ld = c[(i + 1) % n], gap = roadGap(s, i);
+      var inZone = me.x >= P.ZONE_A && me.x < P.ZONE_B;
+      var v0 = inZone ? P.VZONE : s.lim[Math.floor(me.x / seg) % P.NSIGN];
+      if (me.v <= v0) a = R_A * (1 - Math.pow(me.v / v0, 4));     // free road: speed up to the limit
+      else a = -Math.min(R_B, (me.v - v0) / dt);                  // above the limit: slow down gently
+      if (!inZone) {                                              // drivers see the slow zone early and slow down gently
+        var dz = P.ZONE_A - me.x; if (dz < 0) dz += P.L;
+        if (dz < 240 && me.v > P.VZONE) {
+          var need = (me.v * me.v - P.VZONE * P.VZONE) / (2 * Math.max(dz, 1));
+          if (need > 1) a = Math.min(a, -Math.min(need, 2.6));
+        }
+      }
+      if (gap < R_LOOK) {                                         // drivers react to the car ahead only when it is close
+        var dv = me.v - ld.v;
+        var ss = R_S0 + Math.max(0, me.v * R_T + me.v * dv / (2 * Math.sqrt(R_A * R_B)));
+        var g = Math.max(gap, 0.3), ai = -R_A * (ss / g) * (ss / g);
+        a = me.v > v0 ? Math.min(a, ai) : a + ai;     // a driver who already slows down for a sign does not brake twice
+      }
+      acc[i] = a < -R_BMAX ? -R_BMAX : a;
+    }
+    for (i = 0; i < n; i++) {
+      me = c[i];
+      var v = me.v + acc[i] * dt; if (v < 0) v = 0;
+      me.x += (me.v + v) / 2 * dt; if (me.x >= P.L) me.x -= P.L;
+      me.a = (v - me.v) / dt; me.v = v;
+      if (me.a < -P.HARD) {
+        if (!me.cool) { me.cool = true; me.flash = 16; s.hardTotal++; s.brakes.push(s.t); }
+      } else if (me.a > -1.2) me.cool = false;
+      if (me.flash > 0) me.flash--;
+    }
+    while (s.brakes.length && s.brakes[0] < s.t - 60) s.brakes.shift();
+  }
+
+  function roadMinGap(s) {
+    var m = 1e9, i;
+    for (i = 0; i < s.cars.length; i++) m = Math.min(m, roadGap(s, i));
+    return m;
+  }
+  function roadMeanSpeed(s) {
+    var v = 0, i;
+    for (i = 0; i < s.cars.length; i++) v += s.cars[i].v;
+    return v / s.cars.length;
+  }
+
+  // The picture on slide 6 is one part of the highway: from metre 450 to metre 960, with curves like a real road.
+  // It holds four signs, the 240 m where drivers slow down, the slow zone, and free road after it.
+  // The rest of the 1000 m loop is off the picture, so cars leave at the right and come back at the left.
+  // PTS are points the road passes through (canvas 856 x 400); the road is a smooth curve through them.
+  var ROAD_VIEW = { M0: 450, M1: 960, PXM: 0, PTS: [[-30, 250], [110, 262], [250, 232], [390, 168], [530, 150], [660, 178], [780, 226], [886, 232]] };
+  var ROAD_LINE = (function () {
+    var P = ROAD_VIEW.PTS, xs = [], ys = [], cum = [0], i, j, t, a, b, c, d, x, y;
+    for (i = 0; i < P.length - 1; i++) {
+      a = P[Math.max(0, i - 1)]; b = P[i]; c = P[i + 1]; d = P[Math.min(P.length - 1, i + 2)];
+      for (j = i === 0 ? 0 : 1; j <= 40; j++) {          // Catmull-Rom curve between b and c
+        t = j / 40;
+        x = 0.5 * (2 * b[0] + (c[0] - a[0]) * t + (2 * a[0] - 5 * b[0] + 4 * c[0] - d[0]) * t * t + (3 * b[0] - a[0] - 3 * c[0] + d[0]) * t * t * t);
+        y = 0.5 * (2 * b[1] + (c[1] - a[1]) * t + (2 * a[1] - 5 * b[1] + 4 * c[1] - d[1]) * t * t + (3 * b[1] - a[1] - 3 * c[1] + d[1]) * t * t * t);
+        if (xs.length) cum.push(cum[cum.length - 1] + Math.hypot(x - xs[xs.length - 1], y - ys[ys.length - 1]));
+        xs.push(x); ys.push(y);
+      }
+    }
+    ROAD_VIEW.PXM = cum[cum.length - 1] / (ROAD_VIEW.M1 - ROAD_VIEW.M0);   // pixels per metre
+    return { xs: xs, ys: ys, cum: cum };
+  })();
+  function roadView(m) {
+    var v = ROAD_VIEW, L = ROAD_LINE, d, lo = 0, hi = L.cum.length - 1, mid, t;
+    if (!(m >= v.M0 && m <= v.M1)) return null;
+    d = (m - v.M0) * v.PXM;
+    while (hi - lo > 1) { mid = (lo + hi) >> 1; if (L.cum[mid] <= d) lo = mid; else hi = mid; }
+    t = (d - L.cum[lo]) / ((L.cum[hi] - L.cum[lo]) || 1);
+    return { x: L.xs[lo] + (L.xs[hi] - L.xs[lo]) * t, y: L.ys[lo] + (L.ys[hi] - L.ys[lo]) * t, a: Math.atan2(L.ys[hi] - L.ys[lo], L.xs[hi] - L.xs[lo]) };
+  }
+
+  /* ---------- 3. Drone search (slide 7): spread out, then call the others ---------- */
+
+  var SEARCH = { SENSE: 105, CELL: 107, SPEED: 2.6, HIT: 14 };
+
+  function searchInit(o) {
+    o = o || {};
+    var seed = o.seed || 11, r = rng(seed), w = o.w || 856, h = o.h || 420, n = o.n || 6, i;
+    var bx = 46, by = h - 44, tx, ty;
+    do {                                                 // the target depends only on the seed
+      tx = 70 + r() * (w - 140); ty = 50 + r() * (h - 100);
+    } while (Math.sqrt((tx - bx) * (tx - bx) + (ty - by) * (ty - by)) < 360);
+    var cols = Math.ceil(w / SEARCH.CELL), rows = Math.ceil(h / SEARCH.CELL), seen = [], d = [];
+    for (i = 0; i < cols * rows; i++) seen.push(0);
+    var r2 = rng(seed * 7919 + n);
+    for (i = 0; i < n; i++) d.push({ x: bx + r2() * 24, y: by - r2() * 24, vx: 0, vy: 0, goal: -1, sig: 0, best: null });
+    return { w: w, h: h, tx: tx, ty: ty, bx: bx, by: by, d: d, cols: cols, rows: rows, seen: seen, r: r2, call: null, found: false, finder: -1, steps: 0 };
+  }
+
+  function cellXY(s, k) {
+    return {
+      x: Math.min(s.w - 16, (k % s.cols + 0.5) * SEARCH.CELL),
+      y: Math.min(s.h - 16, (Math.floor(k / s.cols) + 0.5) * SEARCH.CELL)
+    };
+  }
+
+  // Rule 1: go to the nearest place that nobody has searched and nobody else is flying to.
+  function pickCell(s, me) {
+    var best = -1, bd = 1e18, k, i, taken, c, d2, pass;
+    for (pass = 0; pass < 3 && best < 0; pass++) {
+      for (k = 0; k < s.seen.length; k++) {
+        if (s.seen[k]) continue;
+        taken = false;
+        if (pass === 0) for (i = 0; i < s.d.length; i++) if (i !== me && s.d[i].goal === k) taken = true;
+        if (taken) continue;
+        c = cellXY(s, k);
+        d2 = (c.x - s.d[me].x) * (c.x - s.d[me].x) + (c.y - s.d[me].y) * (c.y - s.d[me].y) + s.r();
+        if (d2 < bd) { bd = d2; best = k; }
+      }
+      if (best < 0 && pass === 1) for (k = 0; k < s.seen.length; k++) s.seen[k] = 0;   // everything searched: start again
+    }
+    return best;
+  }
+
+  function searchStep(s) {
+    if (s.found) return;
+    s.steps++;
+    var d = s.d, n = d.length, i, p, dist, dx, dy, dd;
+    for (i = 0; i < n; i++) {
+      p = d[i];
+      dist = Math.sqrt((p.x - s.tx) * (p.x - s.tx) + (p.y - s.ty) * (p.y - s.ty));
+      p.sig = dist < SEARCH.SENSE ? 1 - dist / SEARCH.SENSE : 0;
+      if (dist < SEARCH.HIT) { s.found = true; s.finder = i; }
+      if (p.sig > 0 && (!p.best || p.sig > p.best.sig)) p.best = { x: p.x, y: p.y, sig: p.sig };
+      if (p.sig > 0 && (!s.call || p.sig > s.call.sig)) s.call = { x: p.x, y: p.y, sig: p.sig };   // Rule 2: tell the others
+    }
+    if (s.found) return;
+    var top = SEARCH.SPEED * 1.25;
+    for (i = 0; i < n; i++) {
+      p = d[i];
+      if (s.call) {                                      // Rule 3: fly to the best signal that the swarm knows
+        var bx = p.best ? p.best.x : s.call.x, by = p.best ? p.best.y : s.call.y;
+        p.vx = 0.78 * p.vx + 0.07 * s.r() * (bx - p.x) + 0.09 * s.r() * (s.call.x - p.x) + gauss(s.r) * 0.55;
+        p.vy = 0.78 * p.vy + 0.07 * s.r() * (by - p.y) + 0.09 * s.r() * (s.call.y - p.y) + gauss(s.r) * 0.55;
+        dd = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        if (dd > top) { p.vx = p.vx / dd * top; p.vy = p.vy / dd * top; }
+      } else {
+        if (p.goal < 0 || s.seen[p.goal]) p.goal = pickCell(s, i);
+        var c = cellXY(s, p.goal);
+        dx = c.x - p.x; dy = c.y - p.y; dd = Math.sqrt(dx * dx + dy * dy);
+        if (dd < 6) { s.seen[p.goal] = 1; p.goal = -1; p.vx *= 0.5; p.vy *= 0.5; }
+        else { p.vx = dx / dd * SEARCH.SPEED; p.vy = dy / dd * SEARCH.SPEED; }
+      }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 8) p.x = 8; else if (p.x > s.w - 8) p.x = s.w - 8;
+      if (p.y < 8) p.y = 8; else if (p.y > s.h - 8) p.y = s.h - 8;
+    }
+  }
+
+  /* ---------- 4. Epidemic (slide 8): moving people, some stay home ---------- */
+
+  var EPI = { RAD: 12, P: 0.06, P_HOME: 0.012, T_SICK: 280, SPEED: 1.5 };
+
+  function epiInit(o) {
+    o = o || {};
+    var r = rng(o.seed || 5), n = o.n || 220, w = o.w || 856, h = o.h || 300, home = o.home || 0, d = [], i, a;
+    var nh = Math.min(n - 3, Math.round(n * home));
+    for (i = 0; i < n; i++) {
+      a = r() * Math.PI * 2;
+      d.push({ x: 8 + r() * (w - 16), y: 8 + r() * (h - 16), vx: Math.cos(a) * EPI.SPEED, vy: Math.sin(a) * EPI.SPEED, st: 0, t: 0, home: i < nh });
+    }
+    for (i = 0; i < 3; i++) d[n - 1 - i].st = 1;          // three people who move are sick at the start
+    return { w: w, h: h, d: d, r: r, home: home, steps: 0, sick: 3, peak: 3, total: 3, hist: [3], done: false };
+  }
+
+  // st: 0 = healthy, 1 = sick, 2 = recovered
+  function epiStep(s) {
+    if (s.done) return;
+    var d = s.d, n = d.length, i, j, p, q, sp, dx, dy, R2 = EPI.RAD * EPI.RAD;
+    s.steps++;
+    for (i = 0; i < n; i++) {
+      p = d[i];
+      if (p.home) continue;
+      p.vx += (s.r() - 0.5) * 0.3; p.vy += (s.r() - 0.5) * 0.3;
+      sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
+      p.vx = p.vx / sp * EPI.SPEED; p.vy = p.vy / sp * EPI.SPEED;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 6) { p.x = 6; p.vx = -p.vx; } else if (p.x > s.w - 6) { p.x = s.w - 6; p.vx = -p.vx; }
+      if (p.y < 6) { p.y = 6; p.vy = -p.vy; } else if (p.y > s.h - 6) { p.y = s.h - 6; p.vy = -p.vy; }
+    }
+    var fresh = [];
+    for (i = 0; i < n; i++) {
+      p = d[i];
+      if (p.st !== 1) continue;
+      for (j = 0; j < n; j++) {
+        q = d[j];
+        if (q.st !== 0) continue;
+        dx = q.x - p.x; dy = q.y - p.y;
+        if (dx * dx + dy * dy < R2 && s.r() < ((p.home || q.home) ? EPI.P_HOME : EPI.P)) fresh.push(q);
+      }
+      if (++p.t > EPI.T_SICK) p.st = 2;
+    }
+    for (i = 0; i < fresh.length; i++) if (fresh[i].st === 0) { fresh[i].st = 1; s.total++; }
+    var sick = 0;
+    for (i = 0; i < n; i++) if (d[i].st === 1) sick++;
+    s.sick = sick;
+    if (sick > s.peak) s.peak = sick;
+    if (s.steps % 4 === 0) s.hist.push(sick);
+    if (sick === 0) { s.done = true; s.hist.push(0); }
+  }
+
+  /* ---------- 5. Rumour (slide 9): people believe what enough contacts say ---------- */
+
+  var RUMOUR = { N: 90, K: 4, THRESH: 0.3, BOTS: 10, LINKS: 12 };
+
+  function rumourInit(o) {
+    o = o || {};
+    var r = rng(o.seed || 2), w = o.w || 856, h = o.h || 420, n = RUMOUR.N, p = [], i, j, k;
+    for (i = 0; i < n; i++) {
+      p.push({
+        x: 50 + (i % 15) * ((w - 100) / 14) + (r() - 0.5) * 30,
+        y: 100 + Math.floor(i / 15) * ((h - 134) / 5) + (r() - 0.5) * 26,
+        nb: [], bots: 0, bel: false, seed: false, t: -1
+      });
+    }
+    function link(a, b) { if (p[a].nb.indexOf(b) < 0) { p[a].nb.push(b); p[b].nb.push(a); } }
+    for (i = 0; i < n; i++) {                              // contacts: the four nearest people
+      var ds = [];
+      for (j = 0; j < n; j++) if (j !== i) ds.push([(p[i].x - p[j].x) * (p[i].x - p[j].x) + (p[i].y - p[j].y) * (p[i].y - p[j].y), j]);
+      ds.sort(function (a, b) { return a[0] - b[0]; });
+      for (j = 0; j < RUMOUR.K; j++) link(i, ds[j][1]);
+    }
+    var seeds = [], tries = 0;                             // three people start the rumour, far from each other
+    while (seeds.length < 3 && tries++ < 5000) {
+      k = Math.floor(r() * n);
+      var ok = seeds.indexOf(k) < 0;
+      for (i = 0; ok && i < seeds.length; i++) {
+        var a = p[seeds[i]];
+        if (Math.abs(a.x - p[k].x) + Math.abs(a.y - p[k].y) < 260) ok = false;
+      }
+      if (ok) seeds.push(k);
+    }
+    for (i = 0; i < seeds.length; i++) { p[seeds[i]].bel = true; p[seeds[i]].seed = true; p[seeds[i]].t = 0; }
+    var bots = [];
+    if (o.bots) {                                          // a swarm of fake accounts: each one talks to many people
+      for (i = 0; i < RUMOUR.BOTS; i++) {
+        var b = { x: 113 + i * ((w - 226) / (RUMOUR.BOTS - 1)), y: 34, to: [] };
+        while (b.to.length < RUMOUR.LINKS) {
+          k = Math.floor(r() * n);
+          if (b.to.indexOf(k) < 0) { b.to.push(k); p[k].bots++; }
+        }
+        bots.push(b);
+      }
+    }
+    return { w: w, h: h, p: p, bots: bots, r: r, steps: 0 };
+  }
+
+  function rumourStep(s) {
+    s.steps++;
+    var p = s.p, n = p.length, k, j, q, yes, all;
+    for (k = 0; k < 2; k++) {
+      q = p[Math.floor(s.r() * n)];
+      if (q.bel) continue;
+      yes = q.bots; all = q.nb.length + q.bots;
+      for (j = 0; j < q.nb.length; j++) if (p[q.nb[j]].bel) yes++;
+      if (yes / all >= RUMOUR.THRESH && s.r() < 0.6) { q.bel = true; q.t = s.steps; }
+    }
+  }
+
+  function rumourShare(s) {
+    var c = 0, i;
+    for (i = 0; i < s.p.length; i++) if (s.p[i].bel) c++;
+    return c / s.p.length;
+  }
+
+  /* ---------- 6. Norms (slide 10): 24 agents, memory of 5 meetings, a committed group ---------- */
+
+  var NORMS = { N: 24, MEM: 5, MAX: 12 };
+
+  function normsInit(o) {
+    o = o || {};
+    var r = rng(o.seed || 9), c = Math.max(0, Math.min(NORMS.MAX, o.committed || 0)), a = [], i, m;
+    for (i = 0; i < NORMS.N; i++) {
+      m = []; while (m.length < NORMS.MEM) m.push(0);
+      a.push({ say: 0, mem: m, com: false });              // 0 = old norm, 1 = new norm
+    }
+    for (i = 0; i < c; i++) {
+      var k = Math.floor(i * NORMS.N / c + NORMS.N / (2 * c)) % NORMS.N;
+      a[k].com = true; a[k].say = 1;                       // committed agents always use the new norm
+    }
+    return { a: a, r: r, committed: c, steps: 0, last: [-1, -1], ok: true };
+  }
+
+  function hear(x, word) {
+    if (x.com) return;
+    x.mem.push(word); x.mem.shift();
+    var k = 0, i;
+    for (i = 0; i < x.mem.length; i++) k += x.mem[i];
+    x.say = k * 2 > x.mem.length ? 1 : 0;                  // an agent says what it heard most often
+  }
+
+  function normsStep(s) {
+    var a = s.a, N = a.length, i = Math.floor(s.r() * N), j = Math.floor(s.r() * (N - 1));
+    if (j >= i) j++;
+    var wi = a[i].say, wj = a[j].say;                      // two agents meet, each says its norm
+    hear(a[i], wj); hear(a[j], wi);
+    s.last = [i, j]; s.ok = wi === wj; s.steps++;
+  }
+
+  // Share of agents that use the new norm. freeOnly = count only the agents that can change.
+  function normsShare(s, freeOnly) {
+    var c = 0, t = 0, i;
+    for (i = 0; i < s.a.length; i++) {
+      if (freeOnly && s.a[i].com) continue;
+      t++; if (s.a[i].say === 1) c++;
+    }
+    return t ? c / t : 0;
+  }
+
+  /* ---------- Slide 13: the three questions ---------- */
+
+  // ans: three answers, each 'yes', 'no' or null. Returns 0..3 for the texts s13.v0..s13.v3.
+  function verdict(ans) {
+    var yes = 0, done = 0, k;
+    for (k = 0; k < 3; k++) { if (ans[k]) done++; if (ans[k] === 'yes') yes++; }
+    if (done < 3) return 0;
+    if (ans[0] === 'no') return 1;      // a job that cannot be split cannot be "fixed": use one agent instead
+    return yes === 3 ? 3 : (yes === 2 ? 2 : 1);
+  }
+
+  root.SIM = {
+    rng: rng, FLOCK: FLOCK,
+    flockInit: flockInit, flockStep: flockStep, flockOrder: flockOrder,
+    VIEW: VIEW, viewInit: viewInit, viewShare: viewShare,
+    ROAD: ROAD, roadInit: roadInit, roadStep: roadStep, roadMinGap: roadMinGap, roadMeanSpeed: roadMeanSpeed, ROAD_VIEW: ROAD_VIEW, roadView: roadView,
+    SEARCH: SEARCH, searchInit: searchInit, searchStep: searchStep, searchCell: cellXY,
+    EPI: EPI, epiInit: epiInit, epiStep: epiStep,
+    RUMOUR: RUMOUR, rumourInit: rumourInit, rumourStep: rumourStep, rumourShare: rumourShare,
+    NORMS: NORMS, normsInit: normsInit, normsStep: normsStep, normsShare: normsShare,
+    verdict: verdict
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+window.I18N = {"en":{"ui.prev":"Previous","ui.next":"Next","ui.lang":"عربي","ui.lang.label":"Switch the language to Arabic","ui.full":"Full screen","ui.timer":"Timer: start or pause","ui.reset":"Reset the timer","ui.help":"Keyboard keys","ui.helptext":"\u003cb>→\u003c/b> or \u003cb>Space\u003c/b>: next &nbsp;·&nbsp; \u003cb>←\u003c/b>: back &nbsp;·&nbsp; \u003cb>L\u003c/b>: language &nbsp;·&nbsp; \u003cb>F\u003c/b>: full screen &nbsp;·&nbsp; \u003cb>T\u003c/b>: timer","ui.play":"Play","ui.pause":"Pause","ui.restart":"Restart","ui.yes":"Yes","ui.no":"No","ui.illus":"Illustration, not study data.","ui.eng":"For engineers:","ui.src":"Source:","ui.slide":"Slide","ev.4":"Deployed in real life","ev.3a":"Field test","ev.3b":"Real data","ev.2":"Simulation","ev.1a":"Lab experiment","ev.1b":"Expert warning","h.problem":"The problem","h.agents":"What the agents do","h.result":"The result","s1.kicker":"Seminar · 15 minutes","s1.title":"Agents with Swarm Intelligence","s1.sub":"Many simple AI agents. Self-organised. Real problems in society.","s1.hint":"Press → or Space to go on","s2.kicker":"The idea","s2.title":"A swarm in one minute","s2.p1.h":"Simple rules","s2.p2.h":"Neighbours only","s2.p3.h":"Self-organised","s2.result":"The result is a group that acts like one smart body.","s2.demo.h":"Each bird follows only three rules. Switch one off.","s2.alt":"Animation: a flock of birds that follows three simple rules.","s2.r1":"Stay close","s2.r2":"Keep a distance","s2.r3":"Fly the same way","s2.meter":"Order in the group:","s2.eng":"This is the \u003ci>boids\u003c/i> model (Reynolds, 1987): three local rules and no global state.","s3.kicker":"The new part","s3.title":"From ants to AI agents","s3.st1.h":"What is an AI agent?","s3.st2.h":"What changes in a swarm?","s3.st3.h":"What is the brain of each agent?","s3.st4.h":"Does it work in the lab?","s3.demo.h":"One agent sees only this small circle.","s3.alt":"Animation: many agents move. A circle shows the small area that one agent can see.","s3.sense":"Sense","s3.decide":"Decide","s3.act":"Act","s3.eng":"Three kinds of brain: fixed rules, a trained policy (reinforcement learning), or an LLM prompt.","s3.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s4.kicker":"Inside the study","s4.title":"How one AI ant thinks, step by step","s4.fig":"The paper's Figure 1: NetLogo reads the world and writes a prompt; the Python extension sends it to the OpenAI GPT API; the LLM answers with actions; NetLogo decodes the answer, the agent acts, and the loop repeats.","s4.in":"What the ant is told","s4.out":"What GPT-4o answers","s4.eng":"One stateless chat.completions call per ant per step: temperature 0, an answer under 45 tokens, read as a Python dictionary.","s4.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s5.kicker":"What the study found","s5.title":"GPT-4o ants did about as well as the original rules","s5.ch.h":"Food brought back to the nest in 1000 steps (average of 5 runs)","s5.b1":"Original rules (NetLogo)","s5.b2":"GPT-4o ants","s5.ch.note":"The thin line shows how much the result changed between runs (one standard deviation up and down).","s5.f1.h":"The test","s5.f1.t":"10 ants, 3 food sources, 1000 steps, 5 runs. Same world; only the brain of the ant changes.","s5.f2.h":"Same food, more stable","s5.f2.t":"GPT-4o ants brought back about 85 units, like the rules, and changed less between runs (±7, not ±20).","s5.q":"But a lab is not society. What happens with real problems?","s5.eng":"Units are pieces of food at the nest. NetLogo about 85 (sd about 20), GPT-4o about 85 (sd about 7).","s5.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s6.kicker":"Problem 1 · Roads","s6.title":"67 AI agents manage a real highway","s6.a.t":"Traffic suddenly slows down. Drivers brake hard. Hard braking causes crashes.","s6.b.t":"Highway I-24 near Nashville, USA, has 67 speed-limit signs on 17 miles of road. Each sign is one AI agent. It looks at the traffic near it and sets the speed limit.","s6.c.num":"−26%","s6.c.t":"crash rate, in the first data from the authors. The agents made about 35 million decisions in six months.","s6.demo.h":"Each sign is one agent. Switch the agents on.","s6.alt":"Animation: cars drive on a curved highway towards a slow zone. Speed-limit signs beside the road act as agents.","s6.tog":"AI agents","s6.m1":"Hard brakes per minute:","s6.m2":"Average speed:","s6.kmh":"km/h","s6.lg1":"slow zone","s6.lg2":"sign = agent","s6.lg3":"hard brake","s6.eng":"Multi-agent reinforcement learning (MARL). Each agent sees local sensors and the action of its neighbour. Safety rules can override it.","s6.src":"Zhang et al., arXiv:2503.01017 (2025), preprint.","s7.kicker":"Problem 2 · Rescue","s7.title":"A drone swarm searches under the trees","s7.a.t":"A person is lost in a forest. From the air, the trees hide the ground. Every minute counts.","s7.b.t":"Six real drones flew as one swarm. In a thick forest they looked for two hidden people with heat cameras. They found both.","s7.c.n1":"93.2%","s7.c.t1":"of the alarms were real targets","s7.c.n2":"95.9%","s7.c.t2":"of the real targets were found","s7.c.cap":"Average of three field tests.","s7.d":"\u003cb>Second study (2026):\u003c/b> a \u003cb>simulated\u003c/b> swarm of 3 drones found the person 641 seconds faster than real ground teams. That is about 9 minutes instead of 20.","s7.demo.h":"Find the hidden person. Compare one drone with six.","s7.alt":"Animation: drones search a forest for a hidden person and call each other when one senses something.","s7.one":"One drone","s7.six":"Six drones","s7.new":"New search","s7.sec":"s","s7.found":"Found!","s7.searching":"Searching…","s7.lg1":"hidden person","s7.lg2":"drone","s7.lg3":"area already searched","s7.eng":"Study 1: an adapted particle swarm optimization (PSO) steers the drones. Study 2: three UAV agents trained with multi-agent reinforcement learning.","s7.src":"Nathan et al., arXiv:2407.10754 (2024), preprint · Bialas et al., Drones 10(2):79 (2026).","s8.kicker":"Problem 3 · Health","s8.title":"8.4 million agents stand for New York City","s8.a.t":"In an epidemic, leaders must decide fast. Close offices? Ask people to stay home? They cannot test a decision on real people first.","s8.b.t":"Researchers built a copy of New York City in a computer, with 8.4 million agents. That is about one agent for each person. A language model helps the agents act like people: go to work or stay home?","s8.c.num":"8.4 million","s8.c.t":"agents in one simulation of COVID-19. The model was fitted to real data on cases and unemployment.","s8.demo.h":"How many people stay home? Move the slider.","s8.alt":"Animation: people move and infect each other. A chart shows how many are sick over time.","s8.slider":"People who stay home:","s8.m1":"Most sick at the same time:","s8.m2":"Infected in total:","s8.lg1":"healthy","s8.lg2":"sick","s8.lg3":"recovered","s8.lg4":"previous run","s8.eng":"Trick: \u003ci>LLM archetypes\u003c/i>. Agents with the same profile share one LLM answer, so about 400 queries are enough for one decision of all 8.4 million agents.","s8.src":"Chopra et al., arXiv:2409.10568 (2024), preprint.","s9.kicker":"Problem 4 · Information","s9.title":"A swarm can fake a crowd","s9.a.t":"People trust what many others seem to believe. When many accounts say the same thing, it starts to look true.","s9.b.h":"What researchers built","s9.b.t":"OASIS is a copy of social media with up to 1 million AI users. In it, researchers reproduced how news spreads, how groups move apart and how people follow the herd.","s9.c.h":"The warning","s9.c.t":"January 2026, journal \u003ci>Science\u003c/i>: 22 researchers warn that swarms of AI agents can coordinate by themselves, enter communities and create a false majority.","s9.d":"This is a warning from experts. It is not a measured attack.","s9.demo.h":"A rumour starts with 3 people. Add a swarm of fake accounts.","s9.alt":"Animation: a network of people. A rumour spreads when a swarm of fake accounts is added.","s9.tog":"Fake accounts","s9.m1":"Real people who believe it:","s9.lg1":"does not believe it","s9.lg2":"believes it","s9.lg3":"fake account","s9.rule":"Rule for each person: I believe it when enough of my contacts say it.","s9.eng":"OASIS models platforms such as X and Reddit, and every user is an LLM agent. The Science paper asks for practical controls, not voluntary promises.","s9.src":"Yang et al., arXiv:2411.11581 (2024) · Schroeder et al., Science, 22 Jan 2026, doi:10.1126/science.adz1697.","s10.kicker":"Problem 5 · A society of AI agents","s10.title":"AI agents create their own norms","s10.a.t":"Soon, many AI agents will talk to each other, in companies and online. What does a crowd of AI agents do?","s10.b.h":"What the experiment found","s10.b.t":"Groups of 24 AI agents agreed on shared rules by themselves. The group became biased, even when no single agent was biased. A committed group could flip everyone. With one model, in a larger group of 48, a single agent was enough (2%). Another model needed 67% of the group.","s10.c.h":"In real life","s10.c.num":"≈185,000","s10.c.t":"AI agents were active on Moltbook, a social network only for AI agents. Their crowd showed many of the same patterns as human communities.","s10.demo.h":"24 agents share one norm. Add agents that never change.","s10.alt":"Animation: 24 agents in a circle meet in pairs. A committed group can change the norm of all.","s10.slider":"Agents that never change:","s10.of":"of 24","s10.m1":"Agents that use the new norm:","s10.hold":"The old norm holds.","s10.flip":"The group has flipped.","s10.lg1":"old norm","s10.lg2":"new norm","s10.lg3":"never changes","s10.eng":"Method: the naming game. Two random agents meet and each picks a name. They get a reward when the names match. Memory: the last 5 meetings.","s10.src":"Ashery et al., Science Advances 11(20), 2025 · De Marzo et al., arXiv:2602.09270 (2026), preprint.","s11.kicker":"Honest check","s11.title":"How strong is the evidence?","s11.l4.h":"Deployed in real life","s11.l4.t":"The highway: 67 agents on I-24.","s11.l3.h":"Real test or real data","s11.l3.t":"Six real drones in a forest. 185,000 agents on Moltbook. Groups of 25 people with AI agents.","s11.l2.h":"Simulation","s11.l2.t":"8.4 million agents for New York. 1 million simulated users. A rescue swarm of 3 drones.","s11.l1.h":"Lab experiment or expert warning","s11.l1.t":"24 AI agents and their norms. The Science warning on AI swarms.","s11.strong":"strongest","s11.weak":"weakest","s11.f.h":"Three honest facts","s11.f1":"Only one study shows a real deployment: the highway. We found none in hospitals, farming or water networks.","s11.f2":"Several studies are preprints. Other scientists have not reviewed them yet.","s11.f3":"Every number comes from the authors themselves. We found no independent repeat.","s11.eng":"Before you trust a number, ask two things. Is it a deployment, a field test or a simulation? And who measured it?","s12.kicker":"What works","s12.title":"The best swarms are mixed","s12.c1.h":"Rules","s12.c1.t":"Safe and easy to check.","s12.c2.h":"AI agents","s12.c2.t":"Flexible in new situations.","s12.c3.h":"People","s12.c3.t":"Judgement and responsibility.","s12.e1":"\u003cb>Highway:\u003c/b> the agents decide, and safety rules can override them.","s12.e2":"\u003cb>Forest:\u003c/b> a human pilot led the swarm to the area, and a person confirmed what it found.","s12.e3":"\u003cb>Lab ants:\u003c/b> a colony of half rule ants and half GPT-4o ants collected the most food.","s12.e4":"\u003cb>People and AI:\u003c/b> groups of 25 people, connected by AI agents, did better than 72% of the people who answered alone. It was a small study about a sports game.","s12.eng":"Pattern: put rule-based guards around a learned policy, and keep a human owner.","s12.src":"Zhang et al. 2025 · Nathan et al. 2024 · Jimenez-Romero et al. 2025 · Rosenberg et al., IEEE UEMCON 2024, arXiv:2410.03690.","s13.kicker":"Your checklist","s13.title":"Three questions before you use a swarm","s13.q1":"Can the job be split into many small, local jobs?","s13.q1.ex":"Highway: yes. One sign for each part of the road.","s13.q2":"Can you measure success with a number?","s13.q2.ex":"For example: crashes, minutes, people found.","s13.q3":"Is a person responsible, and can a safety rule stop the agents?","s13.q3.ex":"Highway: yes. Safety rules can override the agents.","s13.v.h":"Result","s13.v0":"Answer the three questions.","s13.v1":"Do not use a swarm here. One agent or a simple program is safer and cheaper.","s13.v2":"Not yet. Fix the missing point first.","s13.v3":"Good candidate. Start with a small test and measure it.","s13.eng":"Cost check: multi-agent systems typically use 3–10× more tokens (Anthropic, 2026). In a Google Research test, a team of agents with a coordinator scored 80.9% better than one agent on a parallel task, and agent teams scored 39–70% worse on a step-by-step task.","s13.src":"Anthropic, Claude blog, 23 Jan 2026 · Kim and Liu, Google Research blog, 28 Jan 2026.","s14.kicker":"Take home","s14.title":"Three things to remember","s14.t1":"A swarm is many simple agents. They see neighbours only and organise themselves.","s14.t2":"Swarms of AI agents already work on real problems: roads, rescue, epidemics. So far, only one is a real deployment.","s14.t3":"The best swarms are mixed: rules, AI agents and people. Ask the three questions first.","s14.q":"Questions?","s14.thanks":"Thank you"},"ar":{"ui.prev":"السابق","ui.next":"التالي","ui.lang":"English","ui.lang.label":"تغيير اللغة إلى الإنجليزية","ui.full":"ملء الشاشة","ui.timer":"المؤقّت: تشغيل أو إيقاف","ui.reset":"تصفير المؤقّت","ui.help":"مفاتيح لوحة المفاتيح","ui.helptext":"\u003cb>→\u003c/b> أو \u003cb>Space\u003c/b>: التالي &nbsp;·&nbsp; \u003cb>←\u003c/b>: رجوع &nbsp;·&nbsp; \u003cb>L\u003c/b>: اللغة &nbsp;·&nbsp; \u003cb>F\u003c/b>: ملء الشاشة &nbsp;·&nbsp; \u003cb>T\u003c/b>: المؤقّت","ui.play":"تشغيل","ui.pause":"إيقاف مؤقت","ui.restart":"إعادة","ui.yes":"نعم","ui.no":"لا","ui.illus":"توضيح فقط، وليس بيانات الدراسة.","ui.eng":"للمهندسين:","ui.src":"المصدر:","ui.slide":"الشريحة","ev.4":"مطبّق في الواقع","ev.3a":"اختبار ميداني","ev.3b":"بيانات حقيقية","ev.2":"محاكاة","ev.1a":"تجربة مخبرية","ev.1b":"تحذير خبراء","h.problem":"المشكلة","h.agents":"ماذا يفعل الوكلاء","h.result":"النتيجة","s1.kicker":"Agents with Swarm Intelligence · سيمنار · 15 دقيقة","s1.title":"وكلاء الذكاء الاصطناعي بذكاء السرب","s1.sub":"وكلاء ذكاء اصطناعي كثيرون وبسيطون. تنظيم ذاتي. ومشاكل حقيقية في المجتمع.","s1.hint":"اضغط → أو Space للمتابعة","s2.kicker":"الفكرة","s2.title":"السرب في دقيقة واحدة","s2.p1.h":"قواعد بسيطة","s2.p2.h":"الجيران فقط","s2.p3.h":"تنظيم ذاتي","s2.result":"النتيجة مجموعة تتصرّف كجسم واحد ذكي.","s2.demo.h":"كل طائر يتبع ثلاث قواعد فقط. أوقف قاعدة وشاهد.","s2.alt":"حركة: سرب طيور يتبع ثلاث قواعد بسيطة.","s2.r1":"ابقَ قريباً","s2.r2":"حافظ على مسافة","s2.r3":"طِر بنفس الاتجاه","s2.meter":"النظام في المجموعة:","s2.eng":"هذا نموذج \u003ci>boids\u003c/i> (Reynolds, 1987): ثلاث قواعد محلية (local rules) وبدون حالة مشتركة (global state).","s3.kicker":"الجديد","s3.title":"من النمل إلى وكلاء الذكاء الاصطناعي","s3.st1.h":"ما هو وكيل الذكاء الاصطناعي (AI agent)؟","s3.st2.h":"ماذا يتغيّر في السرب؟","s3.st3.h":"ما هو عقل كل وكيل؟","s3.st4.h":"هل ينجح هذا في المختبر؟","s3.demo.h":"الوكيل الواحد يرى هذه الدائرة الصغيرة فقط.","s3.alt":"حركة: وكلاء كثيرون يتحرّكون. دائرة تبيّن المساحة الصغيرة التي يراها وكيل واحد.","s3.sense":"استشعار","s3.decide":"قرار","s3.act":"تنفيذ","s3.eng":"ثلاثة أنواع من العقل: قواعد ثابتة، أو policy مدرَّبة (reinforcement learning)، أو LLM prompt.","s3.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s4.kicker":"داخل الدراسة","s4.title":"كيف تفكّر نملة ذكاء اصطناعي، خطوة بخطوة","s4.fig":"الشكل 1 من الورقة: NetLogo يقرأ العالم ويكتب prompt، ثم امتداد Python يرسله إلى OpenAI GPT API، ثم يجيب الـ LLM بأفعال، ثم NetLogo يفكّ الجواب، والوكيل ينفّذ، وتتكرّر الحلقة.","s4.in":"ما يُقال للنملة","s4.out":"جواب GPT-4o","s4.eng":"طلب chat.completions واحد بلا ذاكرة (stateless) لكل نملة في كل خطوة: temperature 0، وجواب أقل من 45 token، يُقرأ كـ Python dictionary.","s4.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s5.kicker":"ماذا وجدت الدراسة","s5.title":"نمل GPT-4o نجح تقريباً مثل القواعد الأصلية","s5.ch.h":"الطعام الذي عاد إلى العش خلال 1000 خطوة (متوسط 5 تجارب)","s5.b1":"القواعد الأصلية (NetLogo)","s5.b2":"نمل GPT-4o","s5.ch.note":"الخط الرفيع يبيّن كم تغيّرت النتيجة بين التجارب (انحراف معياري واحد للأعلى وللأسفل).","s5.f1.h":"التجربة","s5.f1.t":"10 نملات، و3 مصادر طعام، و1000 خطوة، و5 تجارب. نفس العالم؛ الذي يتغيّر هو عقل النملة فقط.","s5.f2.h":"نفس الطعام، وثبات أكبر","s5.f2.t":"نمل GPT-4o أعاد حوالي 85 وحدة، مثل القواعد، وتغيّرت نتيجته أقل بين التجارب: حوالي 7 بدل 20.","s5.q":"لكن المختبر ليس المجتمع. فماذا يحدث مع المشاكل الحقيقية؟","s5.eng":"الوحدة هي قطعة طعام في العش. NetLogo حوالي 85 (sd حوالي 20)، وGPT-4o حوالي 85 (sd حوالي 7).","s5.src":"Jimenez-Romero et al., arXiv:2503.03800 (2025), preprint.","s6.kicker":"المشكلة 1 · الطرق","s6.title":"67 وكيلاً يديرون طريقاً سريعاً حقيقياً","s6.a.t":"السير يتباطأ فجأة. السائقون يضغطون المكابح بقوة. والكبح القوي يسبّب الحوادث.","s6.b.t":"على الطريق السريع I-24 قرب مدينة Nashville في أمريكا توجد 67 لوحة لحدّ السرعة على طول 17 ميلاً. كل لوحة هي وكيل ذكاء اصطناعي واحد. ينظر إلى السير القريب منه ويحدّد حدّ السرعة.","s6.c.num":"−26%","s6.c.t":"في معدّل الحوادث، حسب البيانات الأولى من الباحثين. واتخذ الوكلاء حوالي 35 مليون قرار في ستة أشهر.","s6.demo.h":"كل لوحة هي وكيل. شغّل الوكلاء وشاهد.","s6.alt":"حركة: سيارات تسير على طريق سريع فيه منعطفات، نحو منطقة بطيئة. لوحات حدّ السرعة على جانب الطريق تعمل كوكلاء.","s6.tog":"وكلاء الذكاء الاصطناعي","s6.m1":"كبح قوي في الدقيقة:","s6.m2":"متوسط السرعة:","s6.kmh":"كم/س","s6.lg1":"منطقة بطيئة","s6.lg2":"لوحة = وكيل","s6.lg3":"كبح قوي","s6.eng":"التقنية: Multi-agent reinforcement learning (MARL). كل agent يرى الحسّاسات القريبة منه وقرار جاره. وقواعد الأمان (safety guards) تستطيع إلغاء قراره.","s6.src":"Zhang et al., arXiv:2503.01017 (2025), preprint.","s7.kicker":"المشكلة 2 · الإنقاذ","s7.title":"سرب طائرات مسيّرة يبحث تحت الأشجار","s7.a.t":"شخص ضائع في غابة. من الجو، الأشجار تخفي الأرض. وكل دقيقة مهمّة.","s7.b.t":"ست طائرات مسيّرة (drones) حقيقية طارت كسرب واحد. في غابة كثيفة بحثت بكاميرات حرارية عن شخصين مختبئين، ووجدتهما.","s7.c.n1":"93.2%","s7.c.t1":"من الإنذارات كانت أهدافاً حقيقية","s7.c.n2":"95.9%","s7.c.t2":"من الأهداف الحقيقية تمّ إيجادها","s7.c.cap":"متوسط ثلاثة اختبارات ميدانية.","s7.d":"\u003cb>دراسة ثانية (2026):\u003c/b> سرب \u003cb>محاكى\u003c/b> من 3 طائرات وجد الشخص أسرع بـ 641 ثانية من فرق أرضية حقيقية. يعني حوالي 9 دقائق بدل 20.","s7.demo.h":"جِد الشخص المختبئ. قارن بين طائرة واحدة وست طائرات.","s7.alt":"حركة: طائرات مسيّرة تبحث في غابة عن شخص مختبئ، وتنادي بعضها عندما تستشعر واحدة شيئاً.","s7.one":"طائرة واحدة","s7.six":"ست طائرات","s7.new":"بحث جديد","s7.sec":"ث","s7.found":"تمّ إيجاده!","s7.searching":"جارٍ البحث…","s7.lg1":"شخص مختبئ","s7.lg2":"طائرة مسيّرة","s7.lg3":"منطقة تمّ البحث فيها","s7.eng":"الدراسة 1: خوارزمية particle swarm optimization (PSO) معدَّلة توجّه الطائرات. الدراسة 2: ثلاثة UAV agents مدرَّبة بطريقة multi-agent reinforcement learning.","s7.src":"Nathan et al., arXiv:2407.10754 (2024), preprint · Bialas et al., Drones 10(2):79 (2026).","s8.kicker":"المشكلة 3 · الصحة","s8.title":"8.4 مليون وكيل يمثّلون مدينة نيويورك","s8.a.t":"في الوباء، يجب أن يقرّر المسؤولون بسرعة. هل نغلق المكاتب؟ هل نطلب من الناس البقاء في البيت؟ لا يمكن تجربة القرار على ناس حقيقيين أولاً.","s8.b.t":"بنى الباحثون نسخة من مدينة نيويورك داخل الحاسوب، فيها 8.4 مليون وكيل. يعني تقريباً وكيل لكل شخص. ونموذج لغوي يساعد الوكلاء أن يتصرّفوا مثل الناس: أذهب إلى العمل أم أبقى في البيت؟","s8.c.num":"8.4 مليون","s8.c.t":"وكيل في محاكاة واحدة لوباء COVID-19. وتمّ ضبط النموذج على بيانات حقيقية عن الإصابات والبطالة.","s8.demo.h":"كم شخصاً يبقى في البيت؟ حرّك المؤشّر.","s8.alt":"حركة: أشخاص يتحرّكون وينقلون العدوى. رسم بياني يبيّن عدد المرضى مع الوقت.","s8.slider":"نسبة من يبقون في البيت:","s8.m1":"أكبر عدد مرضى في وقت واحد:","s8.m2":"مجموع المصابين:","s8.lg1":"سليم","s8.lg2":"مريض","s8.lg3":"تعافى","s8.lg4":"التجربة السابقة","s8.eng":"الحيلة: \u003ci>LLM archetypes\u003c/i>. الوكلاء الذين لهم نفس الصفات يشتركون في جواب LLM واحد. لذلك حوالي 400 query تكفي لقرار واحد لكل الـ 8.4 مليون agent.","s8.src":"Chopra et al., arXiv:2409.10568 (2024), preprint.","s9.kicker":"المشكلة 4 · المعلومات","s9.title":"السرب يستطيع أن يزيّف حشداً","s9.a.t":"الناس يثقون بما يبدو أن الكثيرين يصدّقونه. عندما تقول حسابات كثيرة نفس الشيء، يبدأ يظهر كأنه صحيح.","s9.b.h":"ماذا بنى الباحثون","s9.b.t":"OASIS هو نسخة من وسائل التواصل فيها حتى مليون مستخدم من الذكاء الاصطناعي. فيها أعاد الباحثون ظواهر حقيقية: كيف ينتشر الخبر، كيف تتباعد المجموعات، وكيف يتبع الناس القطيع.","s9.c.h":"التحذير","s9.c.t":"كانون الثاني (يناير) 2026، مجلة \u003ci>Science\u003c/i>: 22 باحثاً يحذّرون من أن أسراب وكلاء الذكاء الاصطناعي تستطيع أن تنسّق وحدها، وتدخل المجتمعات، وتصنع أغلبية مزيّفة.","s9.d":"هذا تحذير من خبراء، وليس هجوماً تمّ قياسه.","s9.demo.h":"إشاعة تبدأ من 3 أشخاص. أضف سرباً من الحسابات المزيّفة.","s9.alt":"حركة: شبكة من الأشخاص. الإشاعة تنتشر عند إضافة سرب من الحسابات المزيّفة.","s9.tog":"حسابات مزيّفة","s9.m1":"ناس حقيقيون يصدّقونها:","s9.lg1":"لا يصدّق","s9.lg2":"يصدّق","s9.lg3":"حساب مزيّف","s9.rule":"قاعدة كل شخص: أصدّق عندما يقولها عدد كافٍ من معارفي.","s9.eng":"OASIS يحاكي منصّات مثل X و Reddit، وكل مستخدم فيه هو LLM agent. ورقة Science تطلب ضوابط عملية، لا وعوداً طوعية.","s9.src":"Yang et al., arXiv:2411.11581 (2024) · Schroeder et al., Science, 22 Jan 2026, doi:10.1126/science.adz1697.","s10.kicker":"المشكلة 5 · مجتمع من وكلاء الذكاء الاصطناعي","s10.title":"وكلاء الذكاء الاصطناعي يصنعون أعرافهم","s10.a.t":"قريباً سيتكلّم وكلاء ذكاء اصطناعي كثيرون مع بعضهم، في الشركات وعلى الإنترنت. فماذا يفعل حشد من الوكلاء؟","s10.b.h":"ماذا وجدت التجربة","s10.b.t":"مجموعات من 24 وكيلاً اتفقت وحدها على قواعد مشتركة (أعراف). وصارت المجموعة منحازة، مع أن كل وكيل وحده لم يكن منحازاً. ومجموعة ثابتة على رأيها استطاعت أن تقلب الجميع. مع نموذج واحد، في مجموعة أكبر من 48 وكيلاً، كفى وكيل واحد (2%). ونموذج آخر احتاج إلى 67% من المجموعة.","s10.c.h":"في الواقع","s10.c.num":"≈185,000","s10.c.t":"وكيل ذكاء اصطناعي كانوا نشطين على Moltbook، وهي شبكة اجتماعية للوكلاء فقط. وظهرت في حشدهم أنماط كثيرة تشبه مجتمعات البشر.","s10.demo.h":"24 وكيلاً يتشاركون عُرفاً واحداً. أضف وكلاء لا يتغيّرون أبداً.","s10.alt":"حركة: 24 وكيلاً في دائرة يلتقون اثنين اثنين. مجموعة ثابتة على رأيها تستطيع تغيير عُرف الجميع.","s10.slider":"وكلاء لا يتغيّرون أبداً:","s10.of":"من 24","s10.m1":"وكلاء يستعملون العُرف الجديد:","s10.hold":"العُرف القديم باقٍ.","s10.flip":"المجموعة انقلبت.","s10.lg1":"العُرف القديم","s10.lg2":"العُرف الجديد","s10.lg3":"لا يتغيّر أبداً","s10.eng":"الطريقة: naming game. يلتقي وكيلان عشوائياً، ويختار كل واحد اسماً. يحصلان على مكافأة إذا تطابق الاسمان. الذاكرة: آخر 5 لقاءات.","s10.src":"Ashery et al., Science Advances 11(20), 2025 · De Marzo et al., arXiv:2602.09270 (2026), preprint.","s11.kicker":"فحص صادق","s11.title":"ما قوة الدليل؟","s11.l4.h":"مطبّق في الواقع","s11.l4.t":"الطريق السريع: 67 وكيلاً على I-24.","s11.l3.h":"اختبار حقيقي أو بيانات حقيقية","s11.l3.t":"ست طائرات مسيّرة حقيقية في غابة. 185,000 وكيل على Moltbook. مجموعات من 25 شخصاً مع وكلاء ذكاء اصطناعي.","s11.l2.h":"محاكاة","s11.l2.t":"8.4 مليون وكيل لمدينة نيويورك. مليون مستخدم محاكى. سرب إنقاذ من 3 طائرات.","s11.l1.h":"تجربة مخبرية أو تحذير خبراء","s11.l1.t":"24 وكيلاً وأعرافهم. تحذير مجلة Science من أسراب الذكاء الاصطناعي.","s11.strong":"الأقوى","s11.weak":"الأضعف","s11.f.h":"ثلاث حقائق صادقة","s11.f1":"دراسة واحدة فقط تعرض تطبيقاً حقيقياً: الطريق السريع. ولم نجد تطبيقاً في المستشفيات أو الزراعة أو شبكات المياه.","s11.f2":"عدّة دراسات هي preprints. يعني لم يراجعها علماء آخرون بعد.","s11.f3":"كل رقم جاء من أصحاب الدراسة أنفسهم. ولم نجد إعادة مستقلة لأي دراسة.","s11.eng":"قبل أن تثق برقم، اسأل سؤالين. هل هو deployment أم field test أم simulation؟ ومن الذي قاسه؟","s12.kicker":"ما الذي ينجح","s12.title":"أفضل الأسراب هي الأسراب المختلطة","s12.c1.h":"قواعد","s12.c1.t":"آمنة وسهلة الفحص.","s12.c2.h":"وكلاء ذكاء اصطناعي","s12.c2.t":"مرنون في المواقف الجديدة.","s12.c3.h":"بشر","s12.c3.t":"الحكم والمسؤولية.","s12.e1":"\u003cb>الطريق السريع:\u003c/b> الوكلاء يقرّرون، وقواعد الأمان تستطيع إلغاء قرارهم.","s12.e2":"\u003cb>الغابة:\u003c/b> طيّار بشري قاد السرب إلى المنطقة، وشخص أكّد ما وجده السرب.","s12.e3":"\u003cb>نمل المختبر:\u003c/b> مستعمرة نصفها نمل قواعد ونصفها نمل GPT-4o جمعت أكثر طعام.","s12.e4":"\u003cb>البشر مع الذكاء الاصطناعي:\u003c/b> مجموعات من 25 شخصاً، يربط بينهم وكلاء ذكاء اصطناعي، كانت أفضل من 72% من الأشخاص الذين أجابوا وحدهم. كانت دراسة صغيرة عن لعبة رياضية.","s12.eng":"النمط: ضع حواجز بقواعد ثابتة (rule-based guards) حول الـ policy المتعلَّمة، وأبقِ مسؤولاً بشرياً.","s12.src":"Zhang et al. 2025 · Nathan et al. 2024 · Jimenez-Romero et al. 2025 · Rosenberg et al., IEEE UEMCON 2024, arXiv:2410.03690.","s13.kicker":"قائمة الفحص","s13.title":"ثلاثة أسئلة قبل أن تستعمل سرباً","s13.q1":"هل يمكن تقسيم العمل إلى أعمال صغيرة ومحلية كثيرة؟","s13.q1.ex":"الطريق السريع: نعم. لوحة لكل جزء من الطريق.","s13.q2":"هل يمكن قياس النجاح برقم؟","s13.q2.ex":"مثلاً: حوادث، دقائق، أشخاص تمّ إيجادهم.","s13.q3":"هل يوجد شخص مسؤول، وهل توجد قاعدة أمان توقف الوكلاء؟","s13.q3.ex":"الطريق السريع: نعم. قواعد الأمان تستطيع إلغاء قرار الوكلاء.","s13.v.h":"النتيجة","s13.v0":"أجب عن الأسئلة الثلاثة.","s13.v1":"لا تستعمل سرباً هنا. وكيل واحد أو برنامج بسيط أكثر أماناً وأقل كلفة.","s13.v2":"ليس بعد. أصلح النقطة الناقصة أولاً.","s13.v3":"مرشّح جيد. ابدأ باختبار صغير وقِس النتيجة.","s13.eng":"فحص الكلفة: أنظمة multi-agent تستهلك عادةً من 3 إلى 10 أضعاف الـ tokens (Anthropic, 2026). وفي اختبار من Google Research: فريق agents مع منسّق كان أفضل بـ 80.9% من agent واحد في مهمة parallel، وفرق الـ agents كانت أسوأ بنسبة من 39% إلى 70% في مهمة تسلسلية (sequential).","s13.src":"Anthropic, Claude blog, 23 Jan 2026 · Kim and Liu, Google Research blog, 28 Jan 2026.","s14.kicker":"للتذكّر","s14.title":"ثلاثة أشياء للتذكّر","s14.t1":"السرب هو وكلاء بسيطون كثيرون. يرون جيرانهم فقط وينظّمون أنفسهم.","s14.t2":"أسراب وكلاء الذكاء الاصطناعي تعمل اليوم على مشاكل حقيقية: الطرق، الإنقاذ، الأوبئة. لكن حتى الآن يوجد تطبيق حقيقي واحد فقط.","s14.t3":"أفضل الأسراب مختلطة: قواعد، ووكلاء ذكاء اصطناعي، وبشر. واسأل الأسئلة الثلاثة أولاً.","s14.q":"أسئلة؟","s14.thanks":"شكراً لكم"}};
+/* Deck engine: language, scaling, navigation, click steps, keyboard and the control bar. */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, I18N = window.I18N, KEY = 'swarm-deck-lang';
+  function $(id) { return doc.getElementById(id); }
+
+  var deck = $('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var N = slides.length;
+  var step = slides.map(function () { return 0; });
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var subs = { lang: [], slide: [], scale: [] };
+  var Deck = window.Deck = { lang: 'en', cur: -1, scale: 0, reduce: !!(mq && mq.matches), count: N };
+
+  function emit(type) { subs[type].forEach(function (fn) { fn(); }); }
+  Deck.on = function (type, fn) { subs[type].push(fn); };
+  Deck.T = function (key) {
+    var d = I18N[Deck.lang];
+    return d && key in d ? d[key] : I18N.en[key];
+  };
+
+  /* ---------- language ---------- */
+
+  function setLang(l) {
+    if (!I18N[l]) l = 'en';
+    Deck.lang = l;
+    var dir = l === 'ar' ? 'rtl' : 'ltr', els, i, v;
+    root.lang = l; root.dir = dir;
+    els = doc.querySelectorAll('[data-t]');
+    for (i = 0; i < els.length; i++) els[i].innerHTML = Deck.T(els[i].getAttribute('data-t'));
+    els = doc.querySelectorAll('.num');                 // a big number with an Arabic word reads right to left
+    for (i = 0; i < els.length; i++) els[i].style.direction = /[؀-ۿ]/.test(els[i].textContent) ? 'rtl' : 'ltr';
+    els = doc.querySelectorAll('[data-t-label]');
+    for (i = 0; i < els.length; i++) {
+      v = Deck.T(els[i].getAttribute('data-t-label'));
+      els[i].setAttribute('aria-label', v);
+      if (els[i].tagName === 'BUTTON') els[i].title = v;
+    }
+    for (i = 0; i < N; i++) slides[i].firstElementChild.dir = dir;   // the deck scrolls left to right in both languages
+    labelPips();
+    try { localStorage.setItem(KEY, l); } catch (e) { /* storage can be blocked */ }
+    emit('lang');
+  }
+  Deck.setLang = setLang;
+
+  /* ---------- scaling: the 1920x1080 stage fits the window ---------- */
+
+  function fit() {
+    var w = deck.clientWidth, h = deck.clientHeight;
+    if (!w || !h) return;
+    var s = Math.min(w / 1920, h / 1080);
+    if (Math.abs(s - Deck.scale) > 0.0004) {
+      Deck.scale = s;
+      root.style.setProperty('--s', s.toFixed(4));
+      emit('scale');
+    }
+    if (Deck.cur >= 0) deck.scrollLeft = Deck.cur * w;
+  }
+
+  /* ---------- slides and click steps ---------- */
+
+  var count = $('count'), bPrev = $('bPrev'), bNext = $('bNext'), pipBox = $('pips'), pips = [];
+  var lock = 0, settleTimer = 0;
+
+  function stepsOf(i) { return +slides[i].getAttribute('data-steps') || 0; }
+
+  // Every step can always be read. A step only gets a mark when the speaker reaches it.
+  function paintSteps(i) {
+    var els = slides[i].querySelectorAll('[data-step]'), k, q;
+    for (k = 0; k < els.length; k++) {
+      q = +els[k].getAttribute('data-step');
+      els[k].classList.toggle('is-on', q <= step[i]);
+      els[k].classList.toggle('is-now', q === step[i]);
+    }
+  }
+
+  function paintBar() {
+    var i = Deck.cur, k;
+    count.textContent = (i + 1) + ' / ' + N;
+    for (k = 0; k < N; k++) pips[k].setAttribute('aria-current', k === i ? 'true' : 'false');
+    bPrev.disabled = i === 0 && step[0] === 0;
+    bNext.disabled = i === N - 1 && step[i] >= stepsOf(i);
+  }
+
+  function setCur(i) {
+    if (i === Deck.cur) return;
+    Deck.cur = i;
+    for (var k = 0; k < N; k++) {
+      slides[k].classList.toggle('is-cur', k === i);
+      if (k === i) slides[k].removeAttribute('inert'); else slides[k].setAttribute('inert', '');
+    }
+    paintBar();
+    emit('slide');
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var far = Math.abs(i - Deck.cur) > 1, left = i * deck.clientWidth;
+    setCur(i);
+    lock = Date.now() + 700;
+    if (far || Deck.reduce || !deck.scrollTo) deck.scrollLeft = left;
+    else deck.scrollTo({ left: left, behavior: 'smooth' });
+  }
+
+  function next() {
+    var i = Deck.cur;
+    if (step[i] < stepsOf(i)) { step[i]++; paintSteps(i); paintBar(); return; }
+    if (i < N - 1) go(i + 1);
+  }
+
+  function prev() {
+    var i = Deck.cur;
+    if (step[i] > 0) { step[i]--; paintSteps(i); paintBar(); return; }
+    if (i > 0) go(i - 1);
+  }
+
+  function restart() {
+    for (var i = 0; i < N; i++) { step[i] = 0; paintSteps(i); }
+    go(0);
+    paintBar();
+  }
+
+  // A swipe or a touchpad moves the deck without a button. Find the slide when the movement ends.
+  function settle() {
+    var w = deck.clientWidth;
+    if (!w) return;
+    var i = Math.max(0, Math.min(N - 1, Math.round(deck.scrollLeft / w)));
+    if (i === Deck.cur) return;
+    if (Date.now() < lock) { settleTimer = setTimeout(settle, 150); return; }
+    setCur(i);
+  }
+  deck.addEventListener('scroll', function () {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 120);
+  }, { passive: true });
+
+  Deck.go = go; Deck.next = next; Deck.prev = prev;
+
+  /* ---------- control bar ---------- */
+
+  slides.forEach(function (s, k) {
+    var b = doc.createElement('button');
+    b.type = 'button'; b.className = 'pip';
+    b.addEventListener('click', function () { go(k); });
+    pipBox.appendChild(b); pips.push(b);
+  });
+  function labelPips() {
+    pips.forEach(function (b, k) {
+      var v = Deck.T('ui.slide') + ' ' + (k + 1);
+      b.setAttribute('aria-label', v); b.title = v;
+    });
+  }
+
+  bPrev.addEventListener('click', prev);
+  bNext.addEventListener('click', next);
+
+  var bTimer = $('bTimer'), tMs = 0, tOn = false, tLast = 0;
+  function paintTimer() {
+    var s = Math.floor(tMs / 1000), m = Math.floor(s / 60), txt;
+    s -= m * 60;
+    txt = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    if (bTimer.textContent !== txt) bTimer.textContent = txt;
+    bTimer.classList.toggle('on', tOn);
+    bTimer.classList.toggle('over', tMs >= 15 * 60000);       // the talk is planned for 15 minutes
+    bTimer.setAttribute('aria-pressed', tOn ? 'true' : 'false');
+  }
+  function toggleTimer() { tOn = !tOn; tLast = Date.now(); paintTimer(); }
+  setInterval(function () {
+    if (!tOn) return;
+    var now = Date.now();
+    tMs += now - tLast; tLast = now; paintTimer();
+  }, 250);
+  bTimer.addEventListener('click', toggleTimer);
+  $('bReset').addEventListener('click', function () { tMs = 0; tLast = Date.now(); paintTimer(); });
+
+  function toggleLang() { setLang(Deck.lang === 'ar' ? 'en' : 'ar'); }
+  $('bLang').addEventListener('click', toggleLang);
+
+  var bFull = $('bFull'), canFull = !!(doc.fullscreenEnabled && root.requestFullscreen);
+  function toggleFull() {
+    if (!canFull) return;
+    try {
+      if (doc.fullscreenElement) doc.exitFullscreen();
+      else {
+        var p = root.requestFullscreen();
+        if (p && p.catch) p.catch(function () { /* the frame may refuse full screen */ });
+      }
+    } catch (e) { /* the frame may refuse full screen */ }
+  }
+  if (canFull) bFull.addEventListener('click', toggleFull); else bFull.hidden = true;
+
+  var bHelp = $('bHelp'), help = $('help');
+  function setHelp(open) { help.hidden = !open; bHelp.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  bHelp.addEventListener('click', function (e) { e.stopPropagation(); setHelp(help.hidden); });
+  doc.addEventListener('click', function (e) { if (!help.hidden && !help.contains(e.target)) setHelp(false); });
+
+  // After a mouse click the button gives the focus back, so Space and the arrow keys move the slides again.
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && e.detail > 0) b.blur();
+  }, true);
+  doc.addEventListener('pointerup', function (e) {
+    if (e.target && e.target.type === 'range') e.target.blur();
+  }, true);
+
+  /* ---------- keyboard ---------- */
+
+  doc.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName, k = e.key;
+    var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    var onButton = tag === 'BUTTON' || tag === 'A';
+    if (k === 'PageDown') { e.preventDefault(); next(); }
+    else if (k === 'PageUp') { e.preventDefault(); prev(); }
+    else if (k === 'ArrowRight' || k === 'ArrowDown') { if (inField) return; e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') { if (inField) return; e.preventDefault(); prev(); }
+    else if (k === ' ' || k === 'Spacebar') { if (inField || onButton) return; e.preventDefault(); if (e.shiftKey) prev(); else next(); }
+    else if (k === 'Home') { if (inField) return; e.preventDefault(); restart(); }
+    else if (k === 'End') { if (inField) return; e.preventDefault(); go(N - 1); }
+    else if (k === 'Escape') setHelp(false);
+    else if (e.code === 'KeyL') toggleLang();
+    else if (e.code === 'KeyF') toggleFull();
+    else if (e.code === 'KeyT') toggleTimer();
+  });
+
+  /* ---------- start ---------- */
+
+  var first = 'en';
+  try { first = localStorage.getItem(KEY) || 'en'; } catch (e) { /* storage can be blocked */ }
+  var hash = (location.hash || '').slice(1);
+  if (hash === 'ar' || hash === 'en') first = hash;
+  setLang(first);
+  setCur(0);
+  deck.scrollLeft = 0;
+  paintTimer();
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(deck);
+})();
+
+/* Live demos. Each one draws a simulation from sims.js on the canvas of its slide.
+   Only the demo of the current slide runs. Text inside a canvas is numbers only,
+   so the pictures work in English and in Arabic. */
+(function () {
+  'use strict';
+  var Deck = window.Deck, SIM = window.SIM, T = Deck.T, doc = document, TAU = Math.PI * 2;
+  var C = { blue: '#85d5ff', sky: '#0babff', slate: '#8071ec', lav: '#c0b8f6', pink: '#edb8ff', hot: '#ff6b9d', white: '#ffffff', ink: '#0f0823', bg: '#160d33' };
+  var demos = [];
+
+  function $(id) { return doc.getElementById(id); }
+  function put(el, v) { if (el.textContent !== v) el.textContent = v; }
+  function unitDir(el) { el.style.direction = Deck.lang === 'ar' ? 'rtl' : 'ltr'; }   // a number with an Arabic unit reads right to left
+
+  function bindTog(id, fn) {
+    var b = $(id);
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', v ? 'true' : 'false');
+      fn(v);
+    });
+  }
+
+  function mix(a, b, t) {
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+  }
+
+  function dart(ctx, x, y, a, len, wid) {
+    var hx = Math.cos(a) * len, hy = Math.sin(a) * len, px = -Math.sin(a) * wid / 2, py = Math.cos(a) * wid / 2;
+    ctx.beginPath();
+    ctx.moveTo(x + hx * 0.6, y + hy * 0.6);
+    ctx.lineTo(x - hx * 0.4 + px, y - hy * 0.4 + py);
+    ctx.lineTo(x - hx * 0.18, y - hy * 0.18);
+    ctx.lineTo(x - hx * 0.4 - px, y - hy * 0.4 - py);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function box(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* One demo = one canvas, one simulation and one Play / Pause button.
+     o: slide, canvas, play, w, h, sps (simulation steps per second), step(), draw(ctx, f), text() */
+  function make(o) {
+    var cv = $(o.canvas), ctx = cv.getContext('2d'), btn = o.play ? $(o.play) : null;
+    var d = { o: o, on: !Deck.reduce, acc: 0, k: 0, dirty: true };
+    d.fit = function () {                       // sharp pixels at every window size
+      var k = (window.devicePixelRatio || 1) * Deck.scale;
+      k = Math.ceil(Math.max(0.5, Math.min(o.maxK || 3, k)) * 4) / 4;
+      if (k !== d.k) { d.k = k; cv.width = Math.round(o.w * k); cv.height = Math.round(o.h * k); }
+      d.dirty = true;
+    };
+    d.paint = function () {
+      ctx.setTransform(d.k, 0, 0, d.k, 0, 0);
+      ctx.clearRect(0, 0, o.w, o.h);
+      o.draw(ctx, d.acc);                       // d.acc = the part of the next step that has already passed
+      d.dirty = false;
+    };
+    d.label = function () {
+      if (btn) put(btn.firstElementChild, d.on ? T('ui.pause') : T('ui.play'));
+      if (o.text) o.text();
+    };
+    d.touch = function () { d.dirty = true; if (o.text) o.text(); };
+    // start a paused demo (it starts paused when the computer asks for less motion)
+    d.play = function () { if (!d.on) { d.on = true; d.label(); d.dirty = true; } };
+    if (btn) btn.addEventListener('click', function () { d.on = !d.on; d.label(); d.dirty = true; });
+    d.fit(); d.label(); d.paint();
+    demos.push(d);
+    return d;
+  }
+
+  /* ---------- slide 1: a flock behind the title ---------- */
+  (function () {
+    var W = 1280, H = 720, K = 1.5, s = SIM.flockInit({ seed: 21, n: 120, w: W, h: H }), i;
+    for (i = 0; i < 260; i++) SIM.flockStep(s);
+    make({ slide: 1, canvas: 'cv-title', w: 1920, h: 1080, maxK: 1, sps: 36,
+      step: function () { SIM.flockStep(s); },
+      draw: function (ctx, f) {
+        var b = s.b, n = b.length, x = [], y = [], i, j, dx, dy;
+        for (i = 0; i < n; i++) { x.push((b[i].x + b[i].vx * f) * K); y.push((b[i].y + b[i].vy * f) * K); }
+        ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(192,184,246,.3)';
+        ctx.beginPath();
+        for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+          dx = x[j] - x[i]; dy = y[j] - y[i];
+          if (dx * dx + dy * dy < 12100) { ctx.moveTo(x[i], y[i]); ctx.lineTo(x[j], y[j]); }
+        }
+        ctx.stroke();
+        for (i = 0; i < n; i++) {
+          ctx.fillStyle = i % 3 === 0 ? C.pink : (i % 3 === 1 ? C.blue : C.lav);
+          dart(ctx, x[i], y[i], b[i].a, 24, 14);
+        }
+      } });
+  })();
+
+  /* ---------- slide 2: three rules make a flock ---------- */
+  (function () {
+    var W = 856, H = 400, TR = 14, s = SIM.flockInit({ seed: 7, n: 70, w: W, h: H });
+    var ord = SIM.flockOrder(s), el = $('f-order');
+    var tr = s.b.map(function (p) { return [p.x, p.y]; });
+    make({ slide: 2, canvas: 'cv-flock', play: 'f-play', w: W, h: H, sps: 60,
+      step: function () {
+        SIM.flockStep(s);
+        for (var i = 0; i < s.b.length; i++) {
+          tr[i].push(s.b[i].x, s.b[i].y);
+          if (tr[i].length > TR * 2) tr[i].splice(0, 2);
+        }
+        ord += (SIM.flockOrder(s) - ord) * 0.08;
+      },
+      draw: function (ctx, f) {
+        var b = s.b, n = b.length, a, i, t, q, x0, y0, x1, y1;
+        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        for (a = 0; a < TR - 1; a++) {            // tails: the newest part is the brightest
+          ctx.beginPath();
+          for (i = 0; i < n; i++) {
+            t = tr[i]; q = t.length / 2 - 2 - a;
+            if (q < 0) continue;
+            x0 = t[q * 2]; y0 = t[q * 2 + 1]; x1 = t[q * 2 + 2]; y1 = t[q * 2 + 3];
+            if (Math.abs(x1 - x0) > 40 || Math.abs(y1 - y0) > 40) continue;   // the bird left on one side and came back on the other
+            ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+          }
+          ctx.strokeStyle = 'rgba(133,213,255,' + (0.4 * (1 - a / (TR - 1))).toFixed(3) + ')';
+          ctx.stroke();
+        }
+        ctx.fillStyle = C.blue;
+        for (i = 0; i < n; i++) dart(ctx, b[i].x + b[i].vx * f, b[i].y + b[i].vy * f, b[i].a, 17, 10);
+      },
+      text: function () { put(el, Math.round(ord * 100) + '%'); } });
+    bindTog('f-coh', function (v) { s.rules.coh = v; });
+    bindTog('f-sep', function (v) { s.rules.sep = v; });
+    bindTog('f-ali', function (v) { s.rules.ali = v; });
+  })();
+
+  /* ---------- slide 3: one agent sees only its neighbours ---------- */
+  (function () {
+    var W = SIM.VIEW.w, H = SIM.VIEW.h, R = SIM.FLOCK.R, s = SIM.viewInit();   // the settings that test_sims.mjs checks
+    make({ slide: 3, canvas: 'cv-view', play: 'v-play', w: W, h: H, sps: 40,
+      step: function () { SIM.flockStep(s); },
+      draw: function (ctx, f) {
+        var b = s.b, n = b.length, me = b[0], mx = me.x + me.vx * f, my = me.y + me.vy * f;
+        var nb = [], near = [], k, p, dx, dy, ox, oy, x, y;
+        for (k = 1; k < n; k++) {
+          p = b[k]; dx = p.x + p.vx * f - mx; dy = p.y + p.vy * f - my;
+          if (dx > W / 2) dx -= W; else if (dx < -W / 2) dx += W;
+          if (dy > H / 2) dy -= H; else if (dy < -H / 2) dy += H;
+          near[k] = dx * dx + dy * dy < R * R;
+          if (near[k]) nb.push(dx, dy, p.a);
+        }
+        ctx.fillStyle = 'rgba(192,184,246,.4)';
+        for (k = 1; k < n; k++) if (!near[k]) { p = b[k]; dart(ctx, p.x + p.vx * f, p.y + p.vy * f, p.a, 16, 10); }
+        // The world has no edges: an agent that leaves on one side comes back on the other. So the circle can show twice.
+        for (ox = -W; ox <= W; ox += W) for (oy = -H; oy <= H; oy += H) {
+          x = mx + ox; y = my + oy;
+          if (x < -R - 20 || x > W + R + 20 || y < -R - 20 || y > H + R + 20) continue;
+          ctx.beginPath(); ctx.arc(x, y, R, 0, TAU);
+          ctx.fillStyle = 'rgba(237,184,255,.1)'; ctx.fill();
+          ctx.setLineDash([7, 7]); ctx.strokeStyle = 'rgba(237,184,255,.85)'; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath();
+          for (k = 0; k < nb.length; k += 3) { ctx.moveTo(x, y); ctx.lineTo(x + nb[k], y + nb[k + 1]); }
+          ctx.strokeStyle = 'rgba(133,213,255,.75)'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = C.blue;
+          for (k = 0; k < nb.length; k += 3) dart(ctx, x + nb[k], y + nb[k + 1], nb[k + 2], 16, 10);
+          ctx.fillStyle = C.pink; dart(ctx, x, y, me.a, 24, 14);
+        }
+      } });
+  })();
+
+  /* ---------- slide 6: speed-limit signs as agents ---------- */
+  (function () {
+    // A part of a US-style highway, seen from above, with curves. Our cars drive left to right in the lower
+    // carriageway. The signs stand on the right side of our carriageway, as on a real road.
+    var P = SIM.ROAD, V = SIM.ROAD_VIEW, W = 856, H = 400, OPP = -56, SIGN = 70;
+    var SLOW = [128, 113, 236], FAST = [184, 236, 255], ASPH = '#2a1f5c', EDGE = 'rgba(192,184,246,.22)';
+    var YEL = 'rgba(255,214,102,.75)', WHT = 'rgba(255,255,255,.6)', DIM = 'rgba(192,184,246,.4)';
+    var s = SIM.roadInit({ seed: 1, agents: false, n: 28 }), i, spd;
+    for (i = 0; i < 2500; i++) SIM.roadStep(s);            // start with the traffic jam that the slow zone makes
+    spd = SIM.roadMeanSpeed(s);
+    var elHard = $('r-hard'), elSpeed = $('r-speed');
+
+    function at(m, o) {                                     // point o pixels to the right of the road centre at metre m
+      var p = SIM.roadView(Math.max(V.M0, Math.min(V.M1, m)));
+      return { x: p.x - Math.sin(p.a) * (o || 0), y: p.y + Math.cos(p.a) * (o || 0), a: p.a };
+    }
+    function along(ctx, o, m0, m1) {                        // a line beside the road, from metre m0 to metre m1
+      ctx.beginPath();
+      for (var m = m0, p; m <= m1 + 0.01; m += 3) { p = at(Math.min(m, m1), o); if (m === m0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
+    }
+    function stroke(ctx, col, w, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
+    function car(ctx, x, y, a, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      box(ctx, -7.5, -5.5, 15, 11, 3); ctx.fillStyle = col; ctx.fill();
+      ctx.restore();
+    }
+    function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+
+    var d = make({ slide: 6, canvas: 'cv-road', play: 'r-play', w: W, h: H, sps: 40,
+      step: function () { SIM.roadStep(s); spd += (SIM.roadMeanSpeed(s) - spd) * 0.02; },
+      draw: function (ctx, f) {
+        var k, c, m, p, q, low, edge = s.agents ? C.pink : 'rgba(192,184,246,.55)', t = s.t + P.DT * f;
+        ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+        // the two carriageways and the median
+        along(ctx, OPP, V.M0, V.M1); stroke(ctx, EDGE, 40);
+        along(ctx, OPP, V.M0, V.M1); stroke(ctx, ASPH, 36);
+        along(ctx, 0, V.M0, V.M1); stroke(ctx, EDGE, 44);
+        along(ctx, 0, V.M0, V.M1); stroke(ctx, ASPH, 40);
+        along(ctx, OPP / 2, V.M0, V.M1); stroke(ctx, 'rgba(192,184,246,.55)', 3);       // the barrier in the median
+        along(ctx, -17, V.M0, V.M1); stroke(ctx, YEL, 2);                                 // US roads: yellow line on the left
+        along(ctx, 17, V.M0, V.M1); stroke(ctx, WHT, 2);                                  // and white on the right
+        along(ctx, OPP + 15, V.M0, V.M1); stroke(ctx, YEL, 2);
+        along(ctx, OPP - 15, V.M0, V.M1); stroke(ctx, WHT, 2);
+        // the slow zone: road works on our carriageway
+        along(ctx, 0, P.ZONE_A, P.ZONE_B); stroke(ctx, 'rgba(255,107,157,.34)', 40);
+        for (m = P.ZONE_A; m <= P.ZONE_B; m += 10) {
+          p = at(m, -14); dot(ctx, p.x, p.y, 3.5, C.hot);
+          p = at(m, 14); dot(ctx, p.x, p.y, 3.5, C.hot);
+        }
+        // the other direction: right to left at about 100 km/h, decoration only
+        for (k = 0; k < 11; k++) {
+          m = V.M1 + 20 - (k * 53 + t * 27) % (V.M1 - V.M0 + 40);
+          if (m < V.M0 || m > V.M1) continue;
+          p = at(m, OPP); car(ctx, p.x, p.y, p.a + Math.PI, DIM);
+        }
+        // the speed-limit signs: each one stands at the start of the 125 m of road it controls
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '600 24px Inter, system-ui, sans-serif';
+        for (k = 0; k < P.NSIGN; k++) {
+          m = k * P.L / P.NSIGN;
+          if (!SIM.roadView(m)) continue;
+          low = s.agents && s.lim[k] < P.VMAX - 0.5;
+          p = at(m, 22); q = at(m, SIGN);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); stroke(ctx, edge, 3);
+          box(ctx, q.x - 34, q.y - 24, 68, 48, 10);
+          ctx.fillStyle = low ? C.pink : C.bg; ctx.fill();
+          stroke(ctx, edge, 3);
+          ctx.fillStyle = low ? C.ink : (s.agents ? C.white : C.lav);
+          ctx.fillText(String(Math.round(s.lim[k] * 3.6 / 10) * 10), q.x, q.y + 1);
+        }
+        // a US interstate shield with the number of the road in the study (I-24)
+        ctx.save(); ctx.translate(800, 56);
+        ctx.beginPath(); ctx.moveTo(-24, -22); ctx.quadraticCurveTo(0, -30, 24, -22); ctx.lineTo(24, 4); ctx.quadraticCurveTo(22, 22, 0, 30); ctx.quadraticCurveTo(-22, 22, -24, 4); ctx.closePath();
+        ctx.fillStyle = '#3a6fd8'; ctx.fill(); ctx.strokeStyle = C.white; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = C.white; ctx.font = '700 22px Inter, system-ui, sans-serif'; ctx.fillText('24', 0, 4);
+        ctx.restore();
+        // our cars: they come in at the left and leave at the right (the rest of the road is outside the picture)
+        for (k = 0; k < s.cars.length; k++) {
+          c = s.cars[k]; m = ((c.x + c.v * P.DT * f) % P.L + P.L) % P.L;
+          if (!SIM.roadView(m)) continue;
+          p = at(m, 0);
+          if (c.flash > 0) dot(ctx, p.x, p.y, 16, 'rgba(255,107,157,' + (0.2 + 0.5 * c.flash / 16).toFixed(2) + ')');
+          car(ctx, p.x, p.y, p.a, c.flash > 0 ? C.hot : mix(SLOW, FAST, Math.min(1, c.v / P.VMAX)));
+        }
+      },
+      text: function () {
+        var n = 0, k;
+        for (k = 0; k < s.brakes.length; k++) if (s.brakes[k] > s.t - 20) n++;
+        put(elHard, String(n * 3));                        // hard brakes in the last 20 seconds, as a number per minute
+        unitDir(elSpeed);
+        put(elSpeed, Math.round(spd * 3.6) + ' ' + T('s6.kmh'));
+      } });
+    bindTog('r-agents', function (v) { s.agents = v; if (v) d.play(); d.touch(); });   // the numbers change only while the demo runs
+  })();
+
+  /* ---------- slide 7: drones search a forest ---------- */
+  (function () {
+    var W = 856, H = 400, CELL = SIM.SEARCH.CELL, SENSE = SIM.SEARCH.SENSE, TREE = ['#1c1545', '#221a55', '#192250'];
+    var seed = 1, n = 6, s, hold = 0, trees = [], r = SIM.rng(99), i;
+    for (i = 0; i < 170; i++) trees.push({ x: r() * W, y: r() * H, r: 14 + r() * 22, c: i % 3 });
+    var elTime = $('d-time'), elState = $('d-state'), bOne = $('d-one'), bSix = $('d-six');
+    function init() { s = SIM.searchInit({ seed: seed, n: n, w: W, h: H }); hold = 0; }
+    init();
+
+    function drone(ctx, x, y) {
+      var k;
+      ctx.strokeStyle = C.white; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x - 7, y - 7); ctx.lineTo(x + 7, y + 7); ctx.moveTo(x + 7, y - 7); ctx.lineTo(x - 7, y + 7); ctx.stroke();
+      ctx.fillStyle = C.white;
+      for (k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(x + (k % 2 ? 7 : -7), y + (k < 2 ? 7 : -7), 3.6, 0, TAU); ctx.fill(); }
+    }
+
+    var d = make({ slide: 7, canvas: 'cv-search', play: 'd-play', w: W, h: H, sps: 60,
+      step: function () {
+        if (!s.found) { SIM.searchStep(s); return; }
+        if (++hold > 270) { seed++; init(); }              // show the result for some seconds, then start a new search
+      },
+      draw: function (ctx, f) {
+        var k, p, x, y, g, rad;
+        for (k = 0; k < trees.length; k++) {
+          p = trees[k];
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fillStyle = TREE[p.c]; ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(133,213,255,.17)';           // parts that a drone has searched
+        for (k = 0; k < s.seen.length; k++) {
+          if (s.seen[k]) ctx.fillRect((k % s.cols) * CELL + 2, Math.floor(k / s.cols) * CELL + 2, CELL - 4, CELL - 4);
+        }
+        g = ctx.createRadialGradient(s.tx, s.ty, 0, s.tx, s.ty, 30);   // the hidden person, as a heat camera sees it
+        g.addColorStop(0, 'rgba(255,107,157,.75)'); g.addColorStop(1, 'rgba(255,107,157,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.tx, s.ty, 30, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(s.tx, s.ty, 6, 0, TAU); ctx.fillStyle = C.hot; ctx.fill();
+        if (s.call) {                                      // one drone senses something and calls the others
+          ctx.setLineDash([5, 7]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(133,213,255,.6)';
+          ctx.beginPath();
+          for (k = 0; k < s.d.length; k++) { ctx.moveTo(s.d[k].x, s.d[k].y); ctx.lineTo(s.call.x, s.call.y); }
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+        for (k = 0; k < s.d.length; k++) {
+          p = s.d[k]; x = s.found ? p.x : p.x + p.vx * f; y = s.found ? p.y : p.y + p.vy * f;
+          ctx.beginPath(); ctx.arc(x, y, SENSE, 0, TAU);   // a drone senses only inside this circle
+          ctx.fillStyle = p.sig > 0 ? 'rgba(237,184,255,.09)' : 'rgba(255,255,255,.035)'; ctx.fill();
+          ctx.strokeStyle = p.sig > 0 ? 'rgba(237,184,255,.6)' : 'rgba(255,255,255,.17)'; ctx.lineWidth = 1.5; ctx.stroke();
+          drone(ctx, x, y);
+        }
+        if (s.found) {
+          for (k = 0; k < 3; k++) {
+            rad = 12 + (hold * 0.7 + k * 20) % 60;
+            ctx.beginPath(); ctx.arc(s.tx, s.ty, rad, 0, TAU);
+            ctx.strokeStyle = 'rgba(255,107,157,' + (1 - (rad - 12) / 60).toFixed(2) + ')'; ctx.lineWidth = 3; ctx.stroke();
+          }
+        }
+      },
+      text: function () {
+        put(elState, s.found ? T('s7.found') : T('s7.searching'));
+        unitDir(elTime);
+        put(elTime, (s.steps / 60).toFixed(1) + ' ' + T('s7.sec'));
+      } });
+
+    function mode(k) {
+      n = k;
+      bOne.setAttribute('aria-pressed', k === 1 ? 'true' : 'false');
+      bSix.setAttribute('aria-pressed', k === 6 ? 'true' : 'false');
+      init(); d.touch();                                   // the same hidden person, so the two runs can be compared
+    }
+    bOne.addEventListener('click', function () { mode(1); });
+    bSix.addEventListener('click', function () { mode(6); });
+    $('d-new').addEventListener('click', function () { seed++; init(); d.touch(); });
+  })();
+
+  /* ---------- slide 8: an epidemic, and people who stay home ---------- */
+  (function () {
+    var W = 856, HW = 292, Y0 = 306, Y1 = 394, NP = 220, COL = [C.blue, C.hot, '#7a70b8'];
+    var s, prev = null, home = 0;
+    var elPeak = $('e-peak'), elTotal = $('e-total'), rng = $('e-home'), out = $('e-home-out');
+    function init() {
+      if (s && s.hist.length > 25) prev = s.hist.slice();  // keep the last run, so two settings can be compared
+      s = SIM.epiInit({ seed: 5, home: home, n: NP, w: W, h: HW });
+    }
+    init();
+    function curve(ctx, h, xmax, close) {
+      var k, x = 0;
+      ctx.beginPath();
+      for (k = 0; k < h.length; k++) {
+        x = k / xmax * W;
+        if (k) ctx.lineTo(x, Y1 - h[k] / NP * (Y1 - Y0)); else ctx.moveTo(x, Y1 - h[k] / NP * (Y1 - Y0));
+      }
+      if (close) { ctx.lineTo(x, Y1); ctx.lineTo(0, Y1); ctx.closePath(); }
+    }
+    var d = make({ slide: 8, canvas: 'cv-epi', play: 'e-play', w: W, h: 400, sps: 120,
+      step: function () { SIM.epiStep(s); },
+      draw: function (ctx) {
+        var k, p, pass, xmax = Math.max(520, s.hist.length, prev ? prev.length : 0);
+        ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(192,184,246,.4)';
+        for (k = 0; k < s.d.length; k++) { p = s.d[k]; if (p.home) ctx.strokeRect(p.x - 7.5, p.y - 7.5, 15, 15); }   // a box = this person stays home
+        for (pass = 0; pass < 2; pass++) {                 // sick people are drawn last, on top
+          for (k = 0; k < s.d.length; k++) {
+            p = s.d[k];
+            if ((p.st === 1) !== (pass === 1)) continue;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.st === 1 ? 5.5 : 4.5, 0, TAU);
+            ctx.fillStyle = COL[p.st]; ctx.fill();
+          }
+        }
+        ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(0, HW + 6, W, 400 - HW - 6);   // chart: sick people over time
+        if (prev) {
+          curve(ctx, prev, xmax, false);
+          ctx.setLineDash([7, 6]); ctx.strokeStyle = C.lav; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+        }
+        curve(ctx, s.hist, xmax, true); ctx.fillStyle = 'rgba(255,107,157,.35)'; ctx.fill();
+        curve(ctx, s.hist, xmax, false); ctx.strokeStyle = C.hot; ctx.lineWidth = 2.5; ctx.stroke();
+      },
+      text: function () { put(elPeak, String(s.peak)); put(elTotal, String(s.total)); put(out, rng.value + '%'); } });
+    rng.addEventListener('input', function () { home = +rng.value / 100; init(); d.touch(); });
+    $('e-restart').addEventListener('click', function () { init(); d.touch(); });
+  })();
+
+  /* ---------- slide 9: a rumour and a swarm of fake accounts ---------- */
+  (function () {
+    var W = 856, HP = 372, bots = false, s, elShare = $('u-share');
+    function init() { s = SIM.rumourInit({ seed: 2, bots: bots, w: W, h: HP }); }
+    init();
+    var d = make({ slide: 9, canvas: 'cv-rumour', play: 'u-play', w: W, h: 400, sps: 30,
+      step: function () { SIM.rumourStep(s); },
+      draw: function (ctx) {
+        var p = s.p, n = p.length, k, j, a, b, age, pass;
+        ctx.lineWidth = 1.5;
+        for (pass = 0; pass < 2; pass++) {                 // contacts; a line between two believers is pink
+          ctx.beginPath();
+          for (k = 0; k < n; k++) for (j = 0; j < p[k].nb.length; j++) {
+            b = p[k].nb[j];
+            if (b <= k || (p[k].bel && p[b].bel) !== (pass === 1)) continue;
+            ctx.moveTo(p[k].x, p[k].y); ctx.lineTo(p[b].x, p[b].y);
+          }
+          ctx.strokeStyle = pass ? 'rgba(237,184,255,.65)' : 'rgba(192,184,246,.28)'; ctx.stroke();
+        }
+        if (s.bots.length) {                               // every fake account talks to many people
+          ctx.setLineDash([3, 6]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,107,157,.34)';
+          ctx.beginPath();
+          for (k = 0; k < s.bots.length; k++) for (j = 0; j < s.bots[k].to.length; j++) {
+            a = p[s.bots[k].to[j]];
+            ctx.moveTo(s.bots[k].x, s.bots[k].y); ctx.lineTo(a.x, a.y);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = C.hot;
+          for (k = 0; k < s.bots.length; k++) { box(ctx, s.bots[k].x - 11, s.bots[k].y - 11, 22, 22, 5); ctx.fill(); }
+        }
+        for (k = 0; k < n; k++) {
+          a = p[k];
+          if (a.bel) {
+            age = s.steps - a.t;
+            if (a.t > 0 && age < 24) {                     // a short ring when a person starts to believe it
+              ctx.beginPath(); ctx.arc(a.x, a.y, 10 + age * 0.6, 0, TAU);
+              ctx.strokeStyle = 'rgba(237,184,255,' + (1 - age / 24).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.stroke();
+            }
+            ctx.beginPath(); ctx.arc(a.x, a.y, 9.5, 0, TAU); ctx.fillStyle = C.pink; ctx.fill();
+          } else {
+            ctx.beginPath(); ctx.arc(a.x, a.y, 8, 0, TAU);
+            ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.blue; ctx.lineWidth = 3; ctx.stroke();
+          }
+        }
+      },
+      text: function () { put(elShare, Math.round(SIM.rumourShare(s) * 100) + '%'); } });
+    bindTog('u-bots', function (v) { bots = v; init(); d.touch(); });
+    $('u-restart').addEventListener('click', function () { init(); d.touch(); });
+  })();
+
+  /* ---------- slide 10: 24 agents and a committed group ---------- */
+  (function () {
+    var W = 856, CX = 428, CY = 190, RX = 330, RY = 140, NA = SIM.NORMS.N, KEEP = 7;
+    var com = 0, s, lines = [];
+    var elShare = $('n-share'), elState = $('n-state'), rng = $('n-com'), out = $('n-com-out');
+    function init() { s = SIM.normsInit({ seed: 9, committed: com }); lines = []; }
+    init();
+    function pos(i) {
+      var a = i / NA * TAU - Math.PI / 2;
+      return { x: CX + Math.cos(a) * RX, y: CY + Math.sin(a) * RY };
+    }
+    var d = make({ slide: 10, canvas: 'cv-norms', play: 'n-play', w: W, h: 400, sps: 45,
+      step: function () {
+        SIM.normsStep(s);
+        lines.push(s.last[0], s.last[1]);
+        if (lines.length > KEEP * 2) lines.splice(0, 2);
+      },
+      draw: function (ctx) {
+        var k, a, p, q, n = lines.length / 2;
+        ctx.beginPath(); ctx.ellipse(CX, CY, RX, RY, 0, 0, TAU);
+        ctx.strokeStyle = 'rgba(192,184,246,.2)'; ctx.lineWidth = 1.5; ctx.stroke();
+        for (k = 0; k < n; k++) {                          // the last meetings; the newest line is the brightest
+          p = pos(lines[k * 2]); q = pos(lines[k * 2 + 1]);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.06 + 0.5 * (k + 1) / n).toFixed(2) + ')';
+          ctx.lineWidth = k === n - 1 ? 3 : 1.5; ctx.stroke();
+        }
+        for (k = 0; k < NA; k++) {
+          a = s.a[k]; p = pos(k);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 15, 0, TAU);
+          ctx.fillStyle = a.say === 1 ? C.sky : C.slate; ctx.fill();
+          if (a.com) { ctx.strokeStyle = C.white; ctx.lineWidth = 4; ctx.stroke(); }
+        }
+        ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '600 64px Inter, system-ui, sans-serif';
+        ctx.fillText(Math.round(SIM.normsShare(s, false) * 100) + '%', CX, CY + 3);
+      },
+      text: function () {
+        var free = SIM.normsShare(s, true);
+        put(elShare, Math.round(SIM.normsShare(s, false) * 100) + '%');
+        put(elState, free >= 0.9 ? T('s10.flip') : (free <= 0.5 ? T('s10.hold') : ''));
+        put(out, com + ' ' + T('s10.of') + ' (' + Math.round(com / NA * 100) + '%)');
+      } });
+    rng.addEventListener('input', function () { com = +rng.value; init(); d.touch(); });
+    $('n-restart').addEventListener('click', function () { init(); d.touch(); });
+  })();
+
+  /* ---------- slide 13: the three questions ---------- */
+  (function () {
+    var ans = [null, null, null], elScore = $('v-score'), elText = $('v-text');
+    function render() {
+      var yes = 0, k;
+      for (k = 0; k < 3; k++) if (ans[k] === 'yes') yes++;
+      put(elScore, yes + ' / 3');
+      put(elText, T('s13.v' + SIM.verdict(ans)));     // the rule is tested in test_sims.mjs
+    }
+    [1, 2, 3].forEach(function (q) {
+      ['yes', 'no'].forEach(function (v) {
+        $('q' + q + '-' + v).addEventListener('click', function () {
+          ans[q - 1] = ans[q - 1] === v ? null : v;
+          $('q' + q).setAttribute('data-a', ans[q - 1] || '');
+          $('q' + q + '-yes').setAttribute('aria-pressed', ans[q - 1] === 'yes' ? 'true' : 'false');
+          $('q' + q + '-no').setAttribute('aria-pressed', ans[q - 1] === 'no' ? 'true' : 'false');
+          render();
+        });
+      });
+    });
+    Deck.on('lang', render);
+    render();
+  })();
+
+  /* ---------- one loop for all demos ---------- */
+  var last = 0;
+  function frame(now) {
+    window.requestAnimationFrame(frame);
+    var dt = (now - last) / 1000, i, d, n, cap;
+    last = now;
+    if (!(dt > 0) || dt > 0.25) dt = 1 / 60;
+    for (i = 0; i < demos.length; i++) {
+      d = demos[i];
+      if (d.o.slide !== Deck.cur + 1) continue;
+      if (d.on) {
+        d.acc += dt * d.o.sps;
+        n = Math.floor(d.acc); d.acc -= n;
+        cap = Math.ceil(d.o.sps / 6);                      // after a pause of the browser, do not try to catch up
+        if (n > cap) n = cap;
+        while (n-- > 0) d.o.step();
+        d.dirty = true;
+      }
+      if (d.dirty) { d.paint(); if (d.o.text) d.o.text(); }
+    }
+  }
+  window.requestAnimationFrame(frame);
+
+  Deck.on('scale', function () { demos.forEach(function (d) { d.fit(); d.paint(); }); });
+  Deck.on('lang', function () { demos.forEach(function (d) { d.label(); }); });
+})();
+
+</script>
+<script>
+// Web fonts load without blocking: on a network that hangs, the slides still show with fallback fonts.
+(function () {
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=League+Gothic&display=swap';
+  document.head.appendChild(l);
+})();
+</script>
+</body>
+</html>
